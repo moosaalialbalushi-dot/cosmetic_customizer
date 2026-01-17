@@ -1,118 +1,77 @@
-# MCT Cosmo Platform TODO
+# MCT Cosmo Pharmaceutical Platform TODO
 
-## Phase 1: Foundation & Architecture
-- [x] Upgrade to full-stack (web-db-user)
-- [x] Resolve Home.tsx merge conflict from upgrade
-- [x] Create database schema for multi-channel platform
-- [x] Seed database with sample ingredients
-- [ ] Set up authentication and user roles (B2B, B2C, Partner, Admin, Pharmacist)
-- [ ] Design platform architecture and routing structure
+## Phase 1: Database Schema Updates
+- [x] Add nutraceuticals category to ingredients (vitamins, minerals, amino acids)
+- [x] Add Omani fragrances (Saffron, Frankincense, Rosemary, Rose, Oud, Musk)
+- [x] Add age-specific classifications (children, adults, elderly)
+- [x] Add therapeutic purpose categories (therapeutic, cosmetic, protective)
+- [x] Add product forms (beads/pellets for exfoliation)
+- [x] Add health ministry licensing fields to products and formulations
+- [x] Add quotation system fields (quotes, pricing, feasibility)
+- [x] Add "other/custom" fields for ingredients and fragrances
+- [x] Push database schema changes
 
-## Phase 2: B2B Portal Features (MVP Complete)
-- [x] User registration and onboarding flow
-- [x] Business account approval workflow
-- [x] Formulation builder with ingredient library
-- [ ] Real-time compatibility validation
-- [ ] pH calculator and concentration validator
-- [ ] Label designer with 17-country regulatory compliance
-- [ ] 3D label preview with rotation
-- [ ] Barcode/QR code generation
-- [ ] Multi-language support (Arabic, English, Turkish, Bahasa, etc.)
-- [ ] Ordering system with MOQ enforcement
-- [ ] Volume pricing tiers
-- [x] Pharmacist approval workflow
-- [ ] Digital signature implementation
-- [ ] Document management system
-- [ ] Compliance tracker per country
-- [x] B2B Dashboard with analytics (My Formulations page)
-- [ ] Multi-user team accounts with role-based permissions
-- [ ] Order tracking with real-time status updates
+## Phase 2: Nutraceuticals & Vitamins
+- [x] Create vitamin ingredients (A, B complex, C, D, E, K)
+- [x] Create mineral ingredients (Iron, Zinc, Calcium, Magnesium)
+- [x] Add amino acids and antioxidants
+- [x] Add Omega 3 & 6 fatty acids
+- [x] Update formulation builder to support nutraceuticals
 
-## Phase 3: B2C E-Commerce Features
-- [ ] Product catalog for MCT Cosmo branded products
-- [ ] Product categories (Shampoo, Conditioner, Shower Gel, Soap, Detergent)
-- [ ] Product variants and SKUs
-- [ ] High-quality product photography integration
-- [ ] Shopping cart with persistent state
-- [ ] Promo code system
-- [ ] Wishlist functionality
-- [ ] Multi-step checkout process
-- [ ] Guest checkout option
-- [ ] Shipping method selection
-- [ ] Address book management
-- [ ] Order review and confirmation
-- [ ] Customer reviews and ratings
-- [ ] Product Q&A section
-- [ ] Search with autocomplete
-- [ ] Filter and sort functionality
+## Phase 3: Omani Natural Ingredients
+- [x] Add Omani Saffron fragrance
+- [x] Add Omani Frankincense (اللبان العماني)
+- [x] Add Rosemary (إكليل الجبل)
+- [x] Add Omani Rose fragrance
+- [x] Add Omani Oud fragrance
+- [x] Add Omani Musk fragrance
+- [x] Add exfoliating beads (Jojoba, Bamboo, Pumice, Apricot)
+- [x] Update fragrance selector with Omani options
 
-## Phase 4: Contract Manufacturing Portal
-- [ ] Dedicated partner portals
-- [ ] Partner-specific dashboards
-- [ ] Volume pricing and priority queue
-- [ ] Custom pricing per partner
-- [ ] Enterprise-level features
-- [ ] Co-branding opportunities
-- [ ] Partner analytics and reporting
+## Phase 4: Age-Specific & Therapeutic Classifications
+- [x] Add age group selector (children, adults, elderly)
+- [x] Add therapeutic purpose selector (therapeutic, cosmetic, protective)
+- [x] Update product forms to include beads/pellets
+- [x] Add pharmaceutical grade indicators
+- [x] Create pharmaceutical formulation builder UIm selector (soap, lotion, shower gel, cream, beads)
+- [ ] Update formulation validation for age-appropriate ingredients
 
-## Phase 5: Admin Dashboard
-- [ ] User management (approve/reject accounts)
-- [ ] Order management and production queue
-- [ ] Inventory management
-- [ ] Analytics and business intelligence
-- [ ] Pharmacist review queue
-- [ ] Document verification system
-- [ ] System-wide settings and configuration
-- [ ] Multi-country regulatory templates management
+## Phase 5: Health Ministry Licensing System
+- [ ] Add licensing status tracking (pending, approved, rejected)
+- [ ] Add license number field
+- [ ] Add approval date and expiry date
+- [ ] Add regulatory documents upload
+- [ ] Add compliance certificates tracking
+- [ ] Add pharmaceutical standards validation
+- [ ] Create licensing dashboard for admin
 
-## Phase 6: Payment Integration
-- [ ] Stripe integration for credit/debit cards
-- [ ] PayPal integration
-- [ ] Cash on Delivery (COD) for local markets
-- [ ] Buy Now Pay Later (Tabby, Tamara for GCC)
-- [ ] NET-30/60 terms for corporate clients
-- [ ] Payment reconciliation system
+## Phase 6: B2B Quotation Workflow
+- [ ] Add quotation request status (pending_quote, quoted, approved, rejected)
+- [ ] Create quotation form (price, feasibility, timeline)
+- [ ] Add 2-day response time tracking
+- [ ] Add automatic notifications to client
+- [ ] Add quotation approval workflow
+- [ ] Create quotation history view
+- [ ] Add manufacturing status tracking
 
-## Phase 7: Premium UX/UI Enhancements
-- [ ] Stunning micro-interactions and animations
-- [ ] Smooth page transitions
-- [ ] Parallax effects
-- [ ] Loading skeletons and states
-- [ ] Empty states with illustrations
-- [ ] Success/error animations
-- [ ] Hover effects and elevation
-- [ ] Staggered entrance animations
-- [ ] Interactive product previews
+## Phase 7: Custom Input Fields
+- [ ] Add "Other" option to ingredient selector with text input
+- [ ] Add "Other" option to fragrance selector with text input
+- [ ] Add "Other" option to product type selector
+- [ ] Add "Other" option to vitamin/mineral selector
+- [ ] Store custom entries for admin review
 
-## Phase 8: Mobile Optimization
-- [ ] Mobile-first responsive design
-- [ ] Touch gestures and swipe interactions
-- [ ] Mobile navigation patterns
-- [ ] Optimized forms for mobile
-- [ ] Mobile-friendly tables and data views
-- [ ] Progressive Web App (PWA) capabilities
-- [ ] Mobile performance optimization
+## Phase 8: Testing & Validation
+- [ ] Test nutraceutical formulations
+- [ ] Test Omani fragrance selection
+- [ ] Test age-specific product creation
+- [ ] Test licensing workflow
+- [ ] Test quotation system end-to-end
+- [ ] Test custom input fields
+- [ ] Run all unit tests
 
-## Phase 9: Advanced Features
-- [ ] Real-time notifications (email, SMS, in-app)
-- [ ] Multi-language internationalization (i18n)
-- [ ] Currency conversion for international markets
-- [ ] Shipping cost calculator by destination
-- [ ] Inventory tracking and alerts
-- [ ] Production scheduling system
-- [ ] Quality control workflow
-- [ ] Shipment tracking integration
-- [ ] Customer support chat system
-- [ ] Knowledge base and FAQs
-
-## Phase 10: Testing & Deployment
-- [ ] Unit tests for critical features
-- [ ] Integration tests for workflows
-- [ ] End-to-end testing
-- [ ] Performance optimization
-- [ ] Security audit
-- [ ] Accessibility compliance (WCAG)
-- [ ] Cross-browser testing
-- [ ] Load testing
-- [ ] Deployment preparation
-- [ ] Production monitoring setup
+## Phase 9: Final Delivery
+- [ ] Create comprehensive demo data
+- [ ] Document pharmaceutical features
+- [ ] Save final checkpoint
+- [ ] Present to user

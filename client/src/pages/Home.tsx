@@ -381,12 +381,21 @@ export default function Home() {
                   <div className="w-full space-y-3">
                     {isAuthenticated ? (
                       <>
-                        <Button 
-                          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
-                          onClick={() => setLocation('/b2b/formulations/new')}
-                        >
-                          Create B2B Formulation
-                        </Button>
+                        <div className="space-y-2">
+                          <Button 
+                            className="w-full bg-gradient-accent text-white font-semibold"
+                            onClick={() => setLocation('/b2b/formulations/pharmaceutical')}
+                          >
+                            Pharmaceutical Formula
+                          </Button>
+                          <Button 
+                            className="w-full" 
+                            variant="outline"
+                            onClick={() => setLocation('/b2b/formulations/new')}
+                          >
+                            Standard Formula
+                          </Button>
+                        </div>
                         <Button 
                           variant="outline" 
                           className="w-full"

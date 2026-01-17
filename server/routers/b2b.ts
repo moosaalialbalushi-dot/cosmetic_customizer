@@ -83,13 +83,22 @@ export const b2bRouter = router({
         "muscle_relaxer_cream",
         "body_lotion",
         "face_cream",
+        "therapeutic_soap",
+        "medical_lotion",
+        "exfoliating_beads",
+        "body_scrub",
       ]),
       ingredients: z.array(z.object({
-        ingredientId: z.number(),
+        ingredientId: z.number().optional(),
         percentage: z.number().min(0).max(100),
+        customName: z.string().optional(),
       })),
       targetCountry: z.string().min(1),
-      phLevel: z.number().optional(),
+      phLevel: z.string().optional(),
+      ageGroup: z.enum(["children", "adults", "elderly", "all_ages"]).optional(),
+      therapeuticPurpose: z.enum(["therapeutic", "cosmetic", "protective"]).optional(),
+      customFragrance: z.string().optional(),
+      healthLicenseStatus: z.enum(["not_required", "pending", "approved", "rejected", "expired"]).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       // Check if user has an approved business account
@@ -124,11 +133,19 @@ export const b2bRouter = router({
         createdBy: ctx.user.id,
         name: input.name,
         productType: input.productType,
-        ingredients: input.ingredients,
+        ingredients: input.ingredients.map(ing => ({
+          ingredientId: ing.ingredientId || 0,
+          percentage: ing.percentage,
+          customName: ing.customName,
+        })),
         totalPercentage: totalPercentage.toString(),
         targetCountry: input.targetCountry,
-        phLevel: input.phLevel?.toString(),
+        phLevel: input.phLevel,
         status: "draft",
+        ageGroup: input.ageGroup,
+        therapeuticPurpose: input.therapeuticPurpose,
+        customFragrance: input.customFragrance,
+        healthLicenseStatus: input.healthLicenseStatus,
       });
 
       return { success: true, message: "Formulation created successfully" };

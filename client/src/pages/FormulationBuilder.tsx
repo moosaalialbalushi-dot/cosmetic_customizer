@@ -113,7 +113,7 @@ export default function FormulationBuilder() {
         percentage: ing.percentage,
       })),
       targetCountry,
-      phLevel,
+      phLevel: phLevel.toString(),
     });
   };
 

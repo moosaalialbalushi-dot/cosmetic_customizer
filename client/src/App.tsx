@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import B2BRegister from "./pages/B2BRegister";
 import FormulationBuilder from "./pages/FormulationBuilder";
+import FormulationBuilderPharmaceutical from "./pages/FormulationBuilderPharmaceutical";
 import MyFormulations from "./pages/MyFormulations";
 
 function Router() {
@@ -16,7 +17,8 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/b2b/register"} component={B2BRegister} />
       <Route path={"/b2b/formulations"} component={MyFormulations} />
-      <Route path={"/b2b/formulations/new"} component={FormulationBuilder} />
+        <Route path="/b2b/formulations/new" component={FormulationBuilder} />
+      <Route path="/b2b/formulations/pharmaceutical" component={FormulationBuilderPharmaceutical} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
