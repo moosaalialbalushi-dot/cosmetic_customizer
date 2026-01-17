@@ -118,3 +118,5 @@
 
 ## Current Sprint
 - [x] Create About Us page with company information and vision (bilingual)
+- [x] Add navigation bar component with Home and About links
+- [x] Replace homepage content completely with Innovation Space Industry branding

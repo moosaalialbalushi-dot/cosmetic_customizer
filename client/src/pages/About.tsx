@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { Navigation } from '@/components/Navigation';
 import { Card } from '@/components/ui/card';
 import { Target, Eye, Award, Users, Globe, Leaf } from 'lucide-react';
 
@@ -20,6 +20,8 @@ export default function About() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Navigation />
+      
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-background via-background to-muted">
         <div className="absolute inset-0 opacity-30">
@@ -29,9 +31,6 @@ export default function About() {
 
         <div className="relative container mx-auto px-4 py-20">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="flex justify-center mb-8">
-              <LanguageSwitcher />
-            </div>
             
             <h1 className="font-display text-5xl md:text-6xl mb-6 text-foreground leading-tight">
               {t('about.title')}
