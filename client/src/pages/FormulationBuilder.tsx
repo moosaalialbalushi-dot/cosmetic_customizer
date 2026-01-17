@@ -8,21 +8,23 @@ import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
-import { CheckCircle2, Beaker, Droplet, Wind, Save, Download } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { CheckCircle2, Beaker, Droplet, Wind, Save, Download, Sparkles, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 
 /**
- * Formulation Builder - Interactive pharmaceutical cosmetic formula creator
+ * Formulation Builder - Comprehensive pharmaceutical cosmetic formula creator
  */
 
 interface Ingredient {
   id: string;
   name: string;
   nameAr: string;
-  category: 'base' | 'active' | 'vitamin' | 'mineral';
+  category: 'base' | 'active' | 'vitamin' | 'mineral' | 'pharmaceutical';
   percentage: number;
   description: string;
   descriptionAr: string;
+  isCustom?: boolean;
 }
 
 interface Fragrance {
@@ -32,6 +34,17 @@ interface Fragrance {
   notes: string;
   notesAr: string;
   intensity: number;
+  isOmani?: boolean;
+  origin?: string;
+  originAr?: string;
+}
+
+interface Specification {
+  id: string;
+  name: string;
+  nameAr: string;
+  description: string;
+  descriptionAr: string;
 }
 
 const INGREDIENTS: Ingredient[] = [
@@ -39,29 +52,85 @@ const INGREDIENTS: Ingredient[] = [
   { id: 'shea-butter', name: 'Shea Butter', nameAr: 'زبدة الشيا', category: 'base', percentage: 30, description: 'Rich moisturizing base', descriptionAr: 'قاعدة مرطبة غنية' },
   { id: 'jojoba-oil', name: 'Jojoba Oil', nameAr: 'زيت الجوجوبا', category: 'base', percentage: 25, description: 'Lightweight hydration', descriptionAr: 'ترطيب خفيف' },
   { id: 'coconut-oil', name: 'Coconut Oil', nameAr: 'زيت جوز الهند', category: 'base', percentage: 20, description: 'Deep nourishment', descriptionAr: 'تغذية عميقة' },
+  { id: 'argan-oil', name: 'Argan Oil', nameAr: 'زيت الأرغان', category: 'base', percentage: 20, description: 'Anti-aging properties', descriptionAr: 'خصائص مضادة للشيخوخة' },
+  { id: 'olive-oil', name: 'Olive Oil', nameAr: 'زيت الزيتون', category: 'base', percentage: 18, description: 'Mediterranean nourishment', descriptionAr: 'تغذية متوسطية' },
+  { id: 'other-base', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'base', percentage: 10, description: 'Custom base ingredient', descriptionAr: 'مكون قاعدة مخصص', isCustom: true },
   
   // Active Ingredients
   { id: 'rose-extract', name: 'Rose Extract', nameAr: 'مستخلص الورد', category: 'active', percentage: 15, description: 'Antioxidant & soothing', descriptionAr: 'مضاد أكسدة ومهدئ' },
   { id: 'green-tea', name: 'Green Tea Extract', nameAr: 'مستخلص الشاي الأخضر', category: 'active', percentage: 12, description: 'Protective & refreshing', descriptionAr: 'حماية وانتعاش' },
   { id: 'aloe-vera', name: 'Aloe Vera', nameAr: 'الصبار', category: 'active', percentage: 10, description: 'Healing & calming', descriptionAr: 'شفاء وتهدئة' },
+  { id: 'chamomile', name: 'Chamomile Extract', nameAr: 'مستخلص البابونج', category: 'active', percentage: 10, description: 'Soothing & anti-inflammatory', descriptionAr: 'مهدئ ومضاد للالتهابات' },
+  { id: 'hyaluronic-acid', name: 'Hyaluronic Acid', nameAr: 'حمض الهيالورونيك', category: 'active', percentage: 8, description: 'Deep hydration', descriptionAr: 'ترطيب عميق' },
+  { id: 'niacinamide', name: 'Niacinamide', nameAr: 'نياسيناميد', category: 'active', percentage: 8, description: 'Brightening & pore refining', descriptionAr: 'تفتيح وتنقية المسام' },
+  { id: 'retinol', name: 'Retinol', nameAr: 'ريتينول', category: 'active', percentage: 5, description: 'Anti-aging powerhouse', descriptionAr: 'قوة مضادة للشيخوخة' },
+  { id: 'other-active', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'active', percentage: 10, description: 'Custom active ingredient', descriptionAr: 'مكون نشط مخصص', isCustom: true },
   
   // Vitamins
-  { id: 'vitamin-e', name: 'Vitamin E', nameAr: 'فيتامين E', category: 'vitamin', percentage: 8, description: 'Antioxidant protection', descriptionAr: 'حماية مضادة للأكسدة' },
+  { id: 'vitamin-a', name: 'Vitamin A', nameAr: 'فيتامين A', category: 'vitamin', percentage: 7, description: 'Skin renewal', descriptionAr: 'تجديد البشرة' },
+  { id: 'vitamin-b3', name: 'Vitamin B3 (Niacin)', nameAr: 'فيتامين B3', category: 'vitamin', percentage: 6, description: 'Barrier support', descriptionAr: 'دعم الحاجز' },
+  { id: 'vitamin-b5', name: 'Vitamin B5 (Panthenol)', nameAr: 'فيتامين B5', category: 'vitamin', percentage: 6, description: 'Hydration boost', descriptionAr: 'تعزيز الترطيب' },
+  { id: 'vitamin-b12', name: 'Vitamin B12', nameAr: 'فيتامين B12', category: 'vitamin', percentage: 5, description: 'Cell regeneration', descriptionAr: 'تجديد الخلايا' },
   { id: 'vitamin-c', name: 'Vitamin C', nameAr: 'فيتامين C', category: 'vitamin', percentage: 7, description: 'Brightening', descriptionAr: 'تفتيح' },
-  { id: 'vitamin-b5', name: 'Vitamin B5', nameAr: 'فيتامين B5', category: 'vitamin', percentage: 6, description: 'Hydration boost', descriptionAr: 'تعزيز الترطيب' },
+  { id: 'vitamin-d', name: 'Vitamin D', nameAr: 'فيتامين D', category: 'vitamin', percentage: 5, description: 'Skin health', descriptionAr: 'صحة البشرة' },
+  { id: 'vitamin-e', name: 'Vitamin E', nameAr: 'فيتامين E', category: 'vitamin', percentage: 8, description: 'Antioxidant protection', descriptionAr: 'حماية مضادة للأكسدة' },
+  { id: 'vitamin-k', name: 'Vitamin K', nameAr: 'فيتامين K', category: 'vitamin', percentage: 4, description: 'Dark circle reduction', descriptionAr: 'تقليل الهالات السوداء' },
+  { id: 'other-vitamin', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'vitamin', percentage: 5, description: 'Custom vitamin', descriptionAr: 'فيتامين مخصص', isCustom: true },
   
   // Minerals
   { id: 'zinc-oxide', name: 'Zinc Oxide', nameAr: 'أكسيد الزنك', category: 'mineral', percentage: 5, description: 'UV protection', descriptionAr: 'حماية من الأشعة فوق البنفسجية' },
   { id: 'magnesium', name: 'Magnesium', nameAr: 'المغنيسيوم', category: 'mineral', percentage: 4, description: 'Skin repair', descriptionAr: 'إصلاح البشرة' },
+  { id: 'selenium', name: 'Selenium', nameAr: 'السيلينيوم', category: 'mineral', percentage: 3, description: 'Antioxidant mineral', descriptionAr: 'معدن مضاد للأكسدة' },
+  { id: 'copper', name: 'Copper Peptides', nameAr: 'ببتيدات النحاس', category: 'mineral', percentage: 3, description: 'Collagen production', descriptionAr: 'إنتاج الكولاجين' },
+  { id: 'other-mineral', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'mineral', percentage: 3, description: 'Custom mineral', descriptionAr: 'معدن مخصص', isCustom: true },
+  
+  // Pharmaceutical Grade
+  { id: 'salicylic-acid', name: 'Salicylic Acid', nameAr: 'حمض الساليسيليك', category: 'pharmaceutical', percentage: 2, description: 'Acne treatment', descriptionAr: 'علاج حب الشباب' },
+  { id: 'glycolic-acid', name: 'Glycolic Acid', nameAr: 'حمض الجليكوليك', category: 'pharmaceutical', percentage: 5, description: 'Chemical exfoliation', descriptionAr: 'تقشير كيميائي' },
+  { id: 'lactic-acid', name: 'Lactic Acid', nameAr: 'حمض اللاكتيك', category: 'pharmaceutical', percentage: 4, description: 'Gentle exfoliation', descriptionAr: 'تقشير لطيف' },
+  { id: 'azelaic-acid', name: 'Azelaic Acid', nameAr: 'حمض الأزيليك', category: 'pharmaceutical', percentage: 3, description: 'Pigmentation treatment', descriptionAr: 'علاج التصبغ' },
+  { id: 'ceramides', name: 'Ceramides', nameAr: 'سيراميد', category: 'pharmaceutical', percentage: 6, description: 'Barrier repair', descriptionAr: 'إصلاح الحاجز' },
+  { id: 'peptides', name: 'Peptides Complex', nameAr: 'مركب الببتيدات', category: 'pharmaceutical', percentage: 5, description: 'Anti-aging', descriptionAr: 'مضاد للشيخوخة' },
+  { id: 'collagen', name: 'Hydrolyzed Collagen', nameAr: 'كولاجين محلل', category: 'pharmaceutical', percentage: 7, description: 'Firmness & elasticity', descriptionAr: 'صلابة ومرونة' },
+  { id: 'other-pharma', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'pharmaceutical', percentage: 5, description: 'Custom pharmaceutical ingredient', descriptionAr: 'مكون صيدلاني مخصص', isCustom: true },
 ];
 
 const FRAGRANCES: Fragrance[] = [
-  { id: 'saffron', name: 'Omani Saffron', nameAr: 'الزعفران العماني', notes: 'Luxurious, warm', notesAr: 'فاخر، دافئ', intensity: 4 },
-  { id: 'frankincense', name: 'Omani Frankincense', nameAr: 'اللبان العماني', notes: 'Woody, spiritual', notesAr: 'خشبي، روحاني', intensity: 3 },
-  { id: 'rose', name: 'Omani Rose', nameAr: 'الورد العماني', notes: 'Floral, elegant', notesAr: 'زهري، أنيق', intensity: 3 },
-  { id: 'oud', name: 'Omani Oud', nameAr: 'العود العماني', notes: 'Rich, deep', notesAr: 'غني، عميق', intensity: 5 },
-  { id: 'musk', name: 'Omani Musk', nameAr: 'المسك العماني', notes: 'Soft, sensual', notesAr: 'ناعم، حسي', intensity: 2 },
-  { id: 'unscented', name: 'Unscented', nameAr: 'بدون عطر', notes: 'Pure & natural', notesAr: 'نقي وطبيعي', intensity: 0 },
+  // Omani Fragrances (Locally Sourced - Premium Purity)
+  { id: 'saffron', name: 'Omani Saffron', nameAr: 'الزعفران العماني', notes: 'Luxurious, warm', notesAr: 'فاخر، دافئ', intensity: 4, isOmani: true, origin: 'Locally sourced - Premium purity', originAr: 'محلي المصدر - نقاء فائق' },
+  { id: 'frankincense', name: 'Omani Frankincense', nameAr: 'اللبان العماني', notes: 'Woody, spiritual', notesAr: 'خشبي، روحاني', intensity: 3, isOmani: true, origin: 'Locally sourced - Premium purity', originAr: 'محلي المصدر - نقاء فائق' },
+  { id: 'rose', name: 'Omani Rose', nameAr: 'الورد العماني', notes: 'Floral, elegant', notesAr: 'زهري، أنيق', intensity: 3, isOmani: true, origin: 'Locally sourced - Premium purity', originAr: 'محلي المصدر - نقاء فائق' },
+  { id: 'oud', name: 'Omani Oud', nameAr: 'العود العماني', notes: 'Rich, deep', notesAr: 'غني، عميق', intensity: 5, isOmani: true, origin: 'Locally sourced - Premium purity', originAr: 'محلي المصدر - نقاء فائق' },
+  { id: 'musk', name: 'Omani Musk', nameAr: 'المسك العماني', notes: 'Soft, sensual', notesAr: 'ناعم، حسي', intensity: 2, isOmani: true, origin: 'Locally sourced - Premium purity', originAr: 'محلي المصدر - نقاء فائق' },
+  { id: 'rosemary', name: 'Omani Rosemary', nameAr: 'إكليل الجبل العماني', notes: 'Herbal, refreshing', notesAr: 'عشبي، منعش', intensity: 3, isOmani: true, origin: 'Locally sourced - Premium purity', originAr: 'محلي المصدر - نقاء فائق' },
+  
+  // International Fragrances
+  { id: 'lavender', name: 'French Lavender', nameAr: 'الخزامى الفرنسي', notes: 'Calming, floral', notesAr: 'مهدئ، زهري', intensity: 3, origin: 'France', originAr: 'فرنسا' },
+  { id: 'jasmine', name: 'Egyptian Jasmine', nameAr: 'الياسمين المصري', notes: 'Sweet, exotic', notesAr: 'حلو، غريب', intensity: 4, origin: 'Egypt', originAr: 'مصر' },
+  { id: 'sandalwood', name: 'Indian Sandalwood', nameAr: 'خشب الصندل الهندي', notes: 'Woody, warm', notesAr: 'خشبي، دافئ', intensity: 4, origin: 'India', originAr: 'الهند' },
+  { id: 'vanilla', name: 'Madagascar Vanilla', nameAr: 'الفانيليا المدغشقرية', notes: 'Sweet, comforting', notesAr: 'حلو، مريح', intensity: 3, origin: 'Madagascar', originAr: 'مدغشقر' },
+  { id: 'citrus', name: 'Italian Citrus', nameAr: 'الحمضيات الإيطالية', notes: 'Fresh, energizing', notesAr: 'منعش، منشط', intensity: 4, origin: 'Italy', originAr: 'إيطاليا' },
+  { id: 'bergamot', name: 'Calabrian Bergamot', nameAr: 'البرغموت الكالابري', notes: 'Citrus, sophisticated', notesAr: 'حمضي، راقي', intensity: 3, origin: 'Italy', originAr: 'إيطاليا' },
+  { id: 'patchouli', name: 'Indonesian Patchouli', nameAr: 'الباتشولي الإندونيسي', notes: 'Earthy, musky', notesAr: 'ترابي، مسكي', intensity: 4, origin: 'Indonesia', originAr: 'إندونيسيا' },
+  { id: 'ylang-ylang', name: 'Philippine Ylang-Ylang', nameAr: 'يلانج يلانج الفلبيني', notes: 'Floral, sweet', notesAr: 'زهري، حلو', intensity: 4, origin: 'Philippines', originAr: 'الفلبين' },
+  { id: 'tea-tree', name: 'Australian Tea Tree', nameAr: 'شجرة الشاي الأسترالية', notes: 'Medicinal, fresh', notesAr: 'طبي، منعش', intensity: 3, origin: 'Australia', originAr: 'أستراليا' },
+  { id: 'eucalyptus', name: 'Australian Eucalyptus', nameAr: 'الأوكالبتوس الأسترالي', notes: 'Cooling, clean', notesAr: 'منعش، نظيف', intensity: 3, origin: 'Australia', originAr: 'أستراليا' },
+  { id: 'mint', name: 'Moroccan Mint', nameAr: 'النعناع المغربي', notes: 'Cool, refreshing', notesAr: 'بارد، منعش', intensity: 4, origin: 'Morocco', originAr: 'المغرب' },
+  { id: 'neroli', name: 'Tunisian Neroli', nameAr: 'النيرولي التونسي', notes: 'Citrus, floral', notesAr: 'حمضي، زهري', intensity: 3, origin: 'Tunisia', originAr: 'تونس' },
+  { id: 'unscented', name: 'Unscented', nameAr: 'بدون عطر', notes: 'Pure & natural', notesAr: 'نقي وطبيعي', intensity: 0, origin: 'N/A', originAr: 'غير متاح' },
+];
+
+const SPECIFICATIONS: Specification[] = [
+  { id: 'baby-safe', name: 'Baby-Safe Formula', nameAr: 'تركيبة آمنة للأطفال', description: 'Gentle ingredients suitable for babies and sensitive skin', descriptionAr: 'مكونات لطيفة مناسبة للأطفال والبشرة الحساسة' },
+  { id: 'sulfate-free', name: 'Sulfate-Free', nameAr: 'خالي من الكبريتات', description: 'No harsh sulfates (SLS/SLES)', descriptionAr: 'خالي من الكبريتات القاسية' },
+  { id: 'paraben-free', name: 'Paraben-Free', nameAr: 'خالي من البارابين', description: 'No parabens preservatives', descriptionAr: 'خالي من مواد البارابين الحافظة' },
+  { id: 'phosphate-free', name: 'Phosphate-Free', nameAr: 'خالي من الفوسفات', description: 'Environmentally friendly formula', descriptionAr: 'تركيبة صديقة للبيئة' },
+  { id: 'silicone-free', name: 'Silicone-Free', nameAr: 'خالي من السيليكون', description: 'No silicones or dimethicones', descriptionAr: 'خالي من السيليكون والديميثيكون' },
+  { id: 'hypoallergenic', name: 'Hypoallergenic', nameAr: 'مضاد للحساسية', description: 'Minimizes allergic reactions', descriptionAr: 'يقلل من ردود الفعل التحسسية' },
+  { id: 'dermatologist-tested', name: 'Dermatologist Tested', nameAr: 'مختبر من قبل أطباء الجلد', description: 'Clinically tested for safety', descriptionAr: 'مختبر سريرياً للسلامة' },
+  { id: 'vegan', name: 'Vegan', nameAr: 'نباتي', description: 'No animal-derived ingredients', descriptionAr: 'خالي من المكونات الحيوانية' },
+  { id: 'cruelty-free', name: 'Cruelty-Free', nameAr: 'غير مختبر على الحيوانات', description: 'Not tested on animals', descriptionAr: 'غير مختبر على الحيوانات' },
+  { id: 'organic', name: 'Organic Certified', nameAr: 'عضوي معتمد', description: 'Certified organic ingredients', descriptionAr: 'مكونات عضوية معتمدة' },
 ];
 
 export default function FormulationBuilder() {
@@ -70,6 +139,7 @@ export default function FormulationBuilder() {
     new Set(['shea-butter', 'jojoba-oil', 'rose-extract', 'vitamin-e'])
   );
   const [selectedFragrance, setSelectedFragrance] = useState<string>('frankincense');
+  const [selectedSpecs, setSelectedSpecs] = useState<Set<string>>(new Set());
   const [formulaName, setFormulaName] = useState<string>('My Custom Formula');
   const [intensities, setIntensities] = useState<Record<string, number>>({
     'shea-butter': 30,
@@ -77,6 +147,7 @@ export default function FormulationBuilder() {
     'rose-extract': 15,
     'vitamin-e': 8,
   });
+  const [customIngredients, setCustomIngredients] = useState<Record<string, string>>({});
 
   // Set document direction based on language
   useEffect(() => {
@@ -116,8 +187,22 @@ export default function FormulationBuilder() {
     setSelectedIngredients(newSelected);
   };
 
+  const toggleSpec = (id: string) => {
+    const newSpecs = new Set(selectedSpecs);
+    if (newSpecs.has(id)) {
+      newSpecs.delete(id);
+    } else {
+      newSpecs.add(id);
+    }
+    setSelectedSpecs(newSpecs);
+  };
+
   const updateIntensity = (id: string, value: number) => {
     setIntensities({ ...intensities, [id]: value });
+  };
+
+  const handleCustomIngredient = (id: string, value: string) => {
+    setCustomIngredients({ ...customIngredients, [id]: value });
   };
 
   const handleSave = () => {
@@ -134,8 +219,16 @@ export default function FormulationBuilder() {
       ingredients: selectedIngredientsData.map(ing => ({
         name: i18n.language === 'ar' ? ing.nameAr : ing.name,
         percentage: intensities[ing.id] || ing.percentage,
+        custom: ing.isCustom ? customIngredients[ing.id] : undefined,
       })),
-      fragrance: i18n.language === 'ar' ? selectedFragranceData?.nameAr : selectedFragranceData?.name,
+      fragrance: {
+        name: i18n.language === 'ar' ? selectedFragranceData?.nameAr : selectedFragranceData?.name,
+        origin: i18n.language === 'ar' ? selectedFragranceData?.originAr : selectedFragranceData?.origin,
+      },
+      specifications: Array.from(selectedSpecs).map(id => {
+        const spec = SPECIFICATIONS.find(s => s.id === id);
+        return i18n.language === 'ar' ? spec?.nameAr : spec?.name;
+      }),
       totalPercentage,
     };
     
@@ -153,6 +246,9 @@ export default function FormulationBuilder() {
     );
   };
 
+  const omaniFragrances = FRAGRANCES.filter(f => f.isOmani);
+  const internationalFragrances = FRAGRANCES.filter(f => !f.isOmani);
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -167,8 +263,8 @@ export default function FormulationBuilder() {
             </h1>
             <p className="text-lg text-muted-foreground">
               {i18n.language === 'ar' 
-                ? 'أنشئ تركيبتك الصيدلانية المخصصة من 43+ مكون طبيعي'
-                : 'Create your custom pharmaceutical formulation from 43+ natural ingredients'}
+                ? 'أنشئ تركيبتك الصيدلانية المخصصة من 50+ مكون طبيعي و12+ عطر عالمي'
+                : 'Create your custom pharmaceutical formulation from 50+ natural ingredients & 12+ international fragrances'}
             </p>
           </div>
         </div>
@@ -203,7 +299,7 @@ export default function FormulationBuilder() {
               </div>
 
               <Tabs defaultValue="base" className="w-full">
-                <TabsList className="grid w-full grid-cols-4 mb-6">
+                <TabsList className="grid w-full grid-cols-5 mb-6">
                   <TabsTrigger value="base">
                     {i18n.language === 'ar' ? 'قاعدة' : 'Base'}
                   </TabsTrigger>
@@ -216,9 +312,12 @@ export default function FormulationBuilder() {
                   <TabsTrigger value="mineral">
                     {i18n.language === 'ar' ? 'معادن' : 'Minerals'}
                   </TabsTrigger>
+                  <TabsTrigger value="pharmaceutical">
+                    {i18n.language === 'ar' ? 'صيدلاني' : 'Pharma'}
+                  </TabsTrigger>
                 </TabsList>
 
-                {['base', 'active', 'vitamin', 'mineral'].map((category) => (
+                {['base', 'active', 'vitamin', 'mineral', 'pharmaceutical'].map((category) => (
                   <TabsContent key={category} value={category} className="space-y-4">
                     {INGREDIENTS.filter((ing) => ing.category === category).map((ingredient) => (
                       <div key={ingredient.id} className="space-y-3 pb-4 border-b last:border-0">
@@ -230,7 +329,7 @@ export default function FormulationBuilder() {
                               onChange={() => toggleIngredient(ingredient.id)}
                               className="w-5 h-5 rounded border-border cursor-pointer accent-primary"
                             />
-                            <div>
+                            <div className="flex-1">
                               <p className="font-semibold text-foreground">
                                 {i18n.language === 'ar' ? ingredient.nameAr : ingredient.name}
                               </p>
@@ -245,7 +344,15 @@ export default function FormulationBuilder() {
                         </div>
 
                         {selectedIngredients.has(ingredient.id) && (
-                          <div className="ml-8 space-y-2">
+                          <div className="ml-8 space-y-3">
+                            {ingredient.isCustom && (
+                              <Input
+                                placeholder={i18n.language === 'ar' ? 'حدد اسم المكون' : 'Specify ingredient name'}
+                                value={customIngredients[ingredient.id] || ''}
+                                onChange={(e) => handleCustomIngredient(ingredient.id, e.target.value)}
+                                className="mb-2"
+                              />
+                            )}
                             <div className="flex justify-between items-center">
                               <span className="text-sm font-medium text-muted-foreground">
                                 {i18n.language === 'ar' ? 'الكثافة' : 'Intensity'}
@@ -287,39 +394,145 @@ export default function FormulationBuilder() {
                 </h2>
               </div>
 
+              {/* Omani Fragrances - Preferred */}
+              <div className="mb-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  <h3 className="font-semibold text-foreground">
+                    {i18n.language === 'ar' ? 'العطور العمانية (مفضلة محلياً)' : 'Omani Fragrances (Locally Preferred)'}
+                  </h3>
+                </div>
+                <p className="text-sm text-muted-foreground mb-4">
+                  {i18n.language === 'ar' 
+                    ? 'محلية المصدر لتعزيز الإنتاج المحلي • نقاء فائق • جودة مضمونة'
+                    : 'Locally sourced to boost local production • Premium purity • Guaranteed quality'}
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {omaniFragrances.map((fragrance) => (
+                    <button
+                      key={fragrance.id}
+                      onClick={() => setSelectedFragrance(fragrance.id)}
+                      className={`p-4 rounded-lg border-2 transition-all duration-300 text-left ${
+                        selectedFragrance === fragrance.id
+                          ? 'border-primary bg-primary/5'
+                          : 'border-border hover:border-primary/50 bg-card'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-foreground">
+                            {i18n.language === 'ar' ? fragrance.nameAr : fragrance.name}
+                          </h4>
+                          <p className="text-xs text-primary font-medium mt-1">
+                            {i18n.language === 'ar' ? fragrance.originAr : fragrance.origin}
+                          </p>
+                        </div>
+                        {selectedFragrance === fragrance.id && (
+                          <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
+                        )}
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        {i18n.language === 'ar' ? fragrance.notesAr : fragrance.notes}
+                      </p>
+                      <div className="flex gap-1">
+                        {[...Array(5)].map((_, i) => (
+                          <div
+                            key={i}
+                            className={`h-2 w-2 rounded-full ${
+                              i < fragrance.intensity ? 'bg-primary' : 'bg-border'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* International Fragrances */}
+              <div>
+                <h3 className="font-semibold text-foreground mb-4">
+                  {i18n.language === 'ar' ? 'العطور العالمية' : 'International Fragrances'}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {internationalFragrances.map((fragrance) => (
+                    <button
+                      key={fragrance.id}
+                      onClick={() => setSelectedFragrance(fragrance.id)}
+                      className={`p-4 rounded-lg border-2 transition-all duration-300 text-left ${
+                        selectedFragrance === fragrance.id
+                          ? 'border-primary bg-primary/5'
+                          : 'border-border hover:border-primary/50 bg-card'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-foreground">
+                            {i18n.language === 'ar' ? fragrance.nameAr : fragrance.name}
+                          </h4>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {i18n.language === 'ar' ? fragrance.originAr : fragrance.origin}
+                          </p>
+                        </div>
+                        {selectedFragrance === fragrance.id && (
+                          <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
+                        )}
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        {i18n.language === 'ar' ? fragrance.notesAr : fragrance.notes}
+                      </p>
+                      <div className="flex gap-1">
+                        {[...Array(5)].map((_, i) => (
+                          <div
+                            key={i}
+                            className={`h-2 w-2 rounded-full ${
+                              i < fragrance.intensity ? 'bg-primary' : 'bg-border'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Card>
+
+            {/* Special Specifications */}
+            <Card className="p-6 shadow-luxury border-0">
+              <div className="flex items-center gap-3 mb-6">
+                <ShieldCheck className="w-6 h-6 text-primary" />
+                <h2 className="font-display text-2xl text-foreground">
+                  {i18n.language === 'ar' ? 'المواصفات الخاصة' : 'Special Specifications'}
+                </h2>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {FRAGRANCES.map((fragrance) => (
-                  <button
-                    key={fragrance.id}
-                    onClick={() => setSelectedFragrance(fragrance.id)}
-                    className={`p-4 rounded-lg border-2 transition-all duration-300 text-left ${
-                      selectedFragrance === fragrance.id
+                {SPECIFICATIONS.map((spec) => (
+                  <div
+                    key={spec.id}
+                    className={`p-4 rounded-lg border-2 transition-all cursor-pointer ${
+                      selectedSpecs.has(spec.id)
                         ? 'border-primary bg-primary/5'
-                        : 'border-border hover:border-primary/50 bg-card'
+                        : 'border-border hover:border-primary/50'
                     }`}
+                    onClick={() => toggleSpec(spec.id)}
                   >
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-semibold text-foreground">
-                        {i18n.language === 'ar' ? fragrance.nameAr : fragrance.name}
-                      </h3>
-                      {selectedFragrance === fragrance.id && (
-                        <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
-                      )}
+                    <div className="flex items-start gap-3">
+                      <Checkbox
+                        checked={selectedSpecs.has(spec.id)}
+                        onCheckedChange={() => toggleSpec(spec.id)}
+                        className="mt-1"
+                      />
+                      <div className="flex-1">
+                        <p className="font-semibold text-foreground mb-1">
+                          {i18n.language === 'ar' ? spec.nameAr : spec.name}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          {i18n.language === 'ar' ? spec.descriptionAr : spec.description}
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      {i18n.language === 'ar' ? fragrance.notesAr : fragrance.notes}
-                    </p>
-                    <div className="flex gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <div
-                          key={i}
-                          className={`h-2 w-2 rounded-full ${
-                            i < fragrance.intensity ? 'bg-primary' : 'bg-border'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </button>
+                  </div>
                 ))}
               </div>
             </Card>
@@ -341,23 +554,36 @@ export default function FormulationBuilder() {
                     {formulaName}
                   </h3>
 
-                  <p className="text-sm text-muted-foreground text-center mb-6">
-                    {selectedIngredientsData.length} {i18n.language === 'ar' ? 'مكونات' : 'ingredients'} • {selectedFragranceData ? (i18n.language === 'ar' ? selectedFragranceData.nameAr : selectedFragranceData.name) : ''}
+                  <p className="text-sm text-muted-foreground text-center mb-4">
+                    {selectedIngredientsData.length} {i18n.language === 'ar' ? 'مكونات' : 'ingredients'}
                   </p>
 
-                  {/* Ingredient badges */}
-                  <div className="flex flex-wrap gap-2 justify-center mb-6">
-                    {selectedIngredientsData.slice(0, 3).map((ing) => (
-                      <Badge key={ing.id} variant="secondary" className="text-xs">
-                        {i18n.language === 'ar' ? ing.nameAr : ing.name}
-                      </Badge>
-                    ))}
-                    {selectedIngredientsData.length > 3 && (
-                      <Badge variant="outline" className="text-xs">
-                        +{selectedIngredientsData.length - 3} {i18n.language === 'ar' ? 'المزيد' : 'more'}
-                      </Badge>
-                    )}
-                  </div>
+                  {/* Fragrance badge */}
+                  {selectedFragranceData && (
+                    <Badge variant={selectedFragranceData.isOmani ? "default" : "secondary"} className="mb-4">
+                      {i18n.language === 'ar' ? selectedFragranceData.nameAr : selectedFragranceData.name}
+                      {selectedFragranceData.isOmani && ' ⭐'}
+                    </Badge>
+                  )}
+
+                  {/* Specifications badges */}
+                  {selectedSpecs.size > 0 && (
+                    <div className="flex flex-wrap gap-2 justify-center mb-6">
+                      {Array.from(selectedSpecs).slice(0, 3).map((specId) => {
+                        const spec = SPECIFICATIONS.find(s => s.id === specId);
+                        return (
+                          <Badge key={specId} variant="outline" className="text-xs">
+                            {i18n.language === 'ar' ? spec?.nameAr : spec?.name}
+                          </Badge>
+                        );
+                      })}
+                      {selectedSpecs.size > 3 && (
+                        <Badge variant="outline" className="text-xs">
+                          +{selectedSpecs.size - 3} {i18n.language === 'ar' ? 'المزيد' : 'more'}
+                        </Badge>
+                      )}
+                    </div>
+                  )}
 
                   {/* Action buttons */}
                   <div className="w-full space-y-3">
@@ -400,11 +626,9 @@ export default function FormulationBuilder() {
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">
-                      {i18n.language === 'ar' ? 'العطر' : 'Fragrance'}
+                      {i18n.language === 'ar' ? 'المواصفات' : 'Specifications'}
                     </span>
-                    <span className="font-semibold text-foreground">
-                      {selectedFragranceData ? (i18n.language === 'ar' ? selectedFragranceData.nameAr : selectedFragranceData.name) : ''}
-                    </span>
+                    <span className="font-semibold text-foreground">{selectedSpecs.size}</span>
                   </div>
                   <div className="w-full bg-border rounded-full h-2 mt-4">
                     <div

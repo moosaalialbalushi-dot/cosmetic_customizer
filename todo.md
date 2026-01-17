@@ -123,3 +123,8 @@
 - [x] Fix nested anchor tag error in Navigation component
 - [x] Fix B2B registration page to work properly
 - [x] Fix formulation builder page to work properly
+- [x] Add "Other" option to all ingredient categories for custom ingredients
+- [x] Expand vitamin library (A, D, K, B3, B12, etc.)
+- [x] Add pharmaceutical-grade ingredients category
+- [x] Add international fragrances with Omani preference highlighting
+- [x] Add special specifications tab (Baby-safe, Sulfate-free, Paraben-free, Phosphate-free, Hypoallergenic)
