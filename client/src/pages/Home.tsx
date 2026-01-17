@@ -1,6 +1,8 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useLocation } from 'wouter';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -132,8 +134,15 @@ const PERFUMES: Perfume[] = [
 ];
 
 export default function Home() {
+  const { t, i18n } = useTranslation();
   const { user, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
+  
+  // Set document direction based on language
+  useEffect(() => {
+    document.documentElement.dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = i18n.language;
+  }, [i18n.language]);
   
   const [selectedIngredients, setSelectedIngredients] = useState<Set<string>>(
     new Set(['shea-butter', 'jojoba-oil', 'rose-extract', 'green-tea'])
@@ -194,11 +203,14 @@ export default function Home() {
 
         <div className="relative container mx-auto px-4 py-20 md:py-32">
           <div className="max-w-3xl mx-auto text-center">
+            <div className="flex justify-center mb-6">
+              <LanguageSwitcher />
+            </div>
             <h1 className="font-display text-5xl md:text-6xl mb-6 text-foreground leading-tight">
-              Create Your Perfect Formula
+              {t('hero.title')}
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Customize every aspect of your cosmetic product. Choose ingredients, select perfumes, and adjust intensities to create your signature blend.
+              {t('hero.subtitle')}
             </p>
           </div>
 
@@ -386,14 +398,14 @@ export default function Home() {
                             className="w-full bg-gradient-accent text-white font-semibold"
                             onClick={() => setLocation('/b2b/formulations/pharmaceutical')}
                           >
-                            Pharmaceutical Formula
+                            {t('b2b.pharmaceuticalFormula')}
                           </Button>
                           <Button 
                             className="w-full" 
                             variant="outline"
                             onClick={() => setLocation('/b2b/formulations/new')}
                           >
-                            Standard Formula
+                            {t('b2b.standardFormula')}
                           </Button>
                         </div>
                         <Button 
@@ -401,7 +413,7 @@ export default function Home() {
                           className="w-full"
                           onClick={() => setLocation('/b2b/formulations')}
                         >
-                          View My Formulations
+                          {t('b2b.formulations')}
                         </Button>
                       </>
                     ) : (
