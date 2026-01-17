@@ -121,3 +121,5 @@
 - [x] Add navigation bar component with Home and About links
 - [x] Replace homepage content completely with Innovation Space Industry branding
 - [x] Fix nested anchor tag error in Navigation component
+- [x] Fix B2B registration page to work properly
+- [x] Fix formulation builder page to work properly
