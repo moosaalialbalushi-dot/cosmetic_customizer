@@ -203,14 +203,11 @@ export default function Home() {
 
         <div className="relative container mx-auto px-4 py-20 md:py-32">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="flex justify-center mb-6">
-              <LanguageSwitcher />
-            </div>
             <h1 className="font-display text-5xl md:text-6xl mb-6 text-foreground leading-tight">
-              {t('hero.title')}
+              Create Your Perfect Formula
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              {t('hero.subtitle')}
+              Customize every aspect of your cosmetic product. Choose ingredients, select perfumes, and adjust intensities to create your signature blend.
             </p>
           </div>
 
@@ -391,48 +388,12 @@ export default function Home() {
 
                   {/* Action buttons */}
                   <div className="w-full space-y-3">
-                    {isAuthenticated ? (
-                      <>
-                        <div className="space-y-2">
-                          <Button 
-                            className="w-full bg-gradient-accent text-white font-semibold"
-                            onClick={() => setLocation('/b2b/formulations/pharmaceutical')}
-                          >
-                            {t('b2b.pharmaceuticalFormula')}
-                          </Button>
-                          <Button 
-                            className="w-full" 
-                            variant="outline"
-                            onClick={() => setLocation('/b2b/formulations/new')}
-                          >
-                            {t('b2b.standardFormula')}
-                          </Button>
-                        </div>
-                        <Button 
-                          variant="outline" 
-                          className="w-full"
-                          onClick={() => setLocation('/b2b/formulations')}
-                        >
-                          {t('b2b.formulations')}
-                        </Button>
-                      </>
-                    ) : (
-                      <>
-                        <Button 
-                          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
-                          onClick={() => window.location.href = '/api/oauth/login'}
-                        >
-                          Sign In to Create
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          className="w-full"
-                          onClick={() => setLocation('/b2b/register')}
-                        >
-                          Register B2B Account
-                        </Button>
-                      </>
-                    )}
+                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
+                      Save Formula
+                    </Button>
+                    <Button variant="outline" className="w-full">
+                      Export Recipe
+                    </Button>
                   </div>
                 </div>
               </Card>

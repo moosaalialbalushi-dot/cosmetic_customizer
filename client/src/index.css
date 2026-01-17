@@ -114,14 +114,6 @@
   --sidebar-ring: oklch(0.488 0.243 264.376);
 }
 
-[dir="rtl"] {
-  direction: rtl;
-}
-
-[dir="ltr"] {
-  direction: ltr;
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;

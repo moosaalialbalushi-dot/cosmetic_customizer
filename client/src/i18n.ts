@@ -7,6 +7,7 @@ const resources = {
     translation: {
       // Navigation & Common
       "home": "Home",
+      "about": "About Us",
       "login": "Login",
       "logout": "Logout",
       "register": "Register",
@@ -39,63 +40,42 @@ const resources = {
       "b2b.register": "Register Business Account",
       "b2b.formulations": "My Formulations",
       "b2b.createFormula": "Create New Formula",
-      "b2b.pharmaceuticalFormula": "Pharmaceutical Formula",
-      "b2b.standardFormula": "Standard Formula",
       
-      // Formulation Builder
-      "formulation.name": "Formula Name",
-      "formulation.productType": "Product Type",
-      "formulation.ageGroup": "Age Group",
-      "formulation.therapeuticPurpose": "Therapeutic Purpose",
-      "formulation.ingredients": "Ingredients",
-      "formulation.fragrance": "Fragrance",
-      "formulation.targetCountry": "Target Country",
-      "formulation.phLevel": "pH Level",
-      "formulation.healthLicense": "Health License Status",
-      
-      // Age Groups
-      "age.children": "Children",
-      "age.adults": "Adults",
-      "age.elderly": "Elderly",
-      "age.allAges": "All Ages",
-      
-      // Therapeutic Purposes
-      "therapeutic.therapeutic": "Therapeutic",
-      "therapeutic.cosmetic": "Cosmetic",
-      "therapeutic.protective": "Protective",
-      
-      // Product Types
-      "product.therapeuticSoap": "Therapeutic Soap",
-      "product.medicalLotion": "Medical Lotion",
-      "product.exfoliatingBeads": "Exfoliating Beads",
-      "product.bodyScrub": "Body Scrub",
-      "product.showerGel": "Shower Gel",
-      "product.shampoo": "Shampoo",
-      "product.conditioner": "Conditioner",
-      
-      // Ingredient Categories
-      "category.base": "Base Ingredients",
-      "category.active": "Active Ingredients",
-      "category.texture": "Texture Enhancers",
-      "category.fragrance": "Fragrances",
-      "category.vitamin": "Vitamins",
-      "category.mineral": "Minerals",
-      "category.nutraceutical": "Nutraceuticals",
-      "category.exfoliant": "Exfoliants",
-      
-      // Omani Ingredients
-      "omani.saffron": "Omani Saffron",
-      "omani.frankincense": "Omani Frankincense",
-      "omani.rose": "Omani Rose",
-      "omani.oud": "Omani Oud",
-      "omani.musk": "Omani Musk",
-      "omani.rosemary": "Rosemary",
+      // About Page
+      "about.title": "About Us",
+      "about.subtitle": "Leading the pharmaceutical cosmetics industry with Omani heritage and global standards",
+      "about.overview.title": "Who We Are",
+      "about.overview.p1": "Innovation Space Industry is a pioneering pharmaceutical cosmetics manufacturing company based in Oman. We specialize in creating high-quality, medically-approved cosmetic products that combine traditional Omani natural ingredients with modern pharmaceutical science.",
+      "about.overview.p2": "Our state-of-the-art facility produces therapeutic soaps, medical lotions, shower gels, and body scrubs specifically designed for various skin conditions including eczema, psoriasis, and sensitive skin. All our products are licensed by the Ministry of Health and comply with international pharmaceutical standards.",
+      "about.overview.p3": "We serve three distinct markets: B2B clients seeking custom formulations, B2C consumers looking for premium pharmaceutical cosmetics, and contract manufacturing partners requiring reliable production capabilities.",
+      "about.vision.title": "Our Vision",
+      "about.vision.content": "To become the leading pharmaceutical cosmetics manufacturer in the Middle East, recognized globally for our innovative formulations that blend Omani natural heritage with cutting-edge pharmaceutical science.",
+      "about.mission.title": "Our Mission",
+      "about.mission.content": "To provide safe, effective, and high-quality pharmaceutical cosmetic products that improve skin health and well-being, while preserving and promoting Oman's rich natural heritage through sustainable sourcing and manufacturing practices.",
+      "about.values.title": "Our Core Values",
+      "about.values.quality.title": "Quality Excellence",
+      "about.values.quality.desc": "Uncompromising commitment to pharmaceutical-grade quality in every product",
+      "about.values.innovation.title": "Innovation",
+      "about.values.innovation.desc": "Continuous research and development to create breakthrough formulations",
+      "about.values.sustainability.title": "Sustainability",
+      "about.values.sustainability.desc": "Responsible sourcing and eco-friendly manufacturing processes",
+      "about.values.customer.title": "Customer Focus",
+      "about.values.customer.desc": "Dedicated to exceeding customer expectations with personalized solutions",
+      "about.expertise.title": "Our Expertise",
+      "about.expertise.ingredients": "Pharmaceutical Ingredients",
+      "about.expertise.fragrances": "Omani Natural Fragrances",
+      "about.expertise.countries": "Countries Compliance",
+      "about.expertise.compliance.title": "Regulatory Compliance",
+      "about.expertise.compliance.desc": "We maintain compliance with health ministry regulations across 17+ countries, ensuring our products meet the highest international standards for safety, efficacy, and quality.",
+      "about.heritage.title": "Omani Natural Heritage",
+      "about.heritage.content": "We are proud to incorporate Oman's finest natural ingredients into our pharmaceutical formulations. These treasured ingredients have been used for centuries and are now validated by modern science.",
     }
   },
   ar: {
     translation: {
       // Navigation & Common
       "home": "الرئيسية",
+      "about": "من نحن",
       "login": "تسجيل الدخول",
       "logout": "تسجيل الخروج",
       "register": "التسجيل",
@@ -128,57 +108,35 @@ const resources = {
       "b2b.register": "تسجيل حساب تجاري",
       "b2b.formulations": "تركيباتي",
       "b2b.createFormula": "إنشاء تركيبة جديدة",
-      "b2b.pharmaceuticalFormula": "تركيبة صيدلانية",
-      "b2b.standardFormula": "تركيبة قياسية",
       
-      // Formulation Builder
-      "formulation.name": "اسم التركيبة",
-      "formulation.productType": "نوع المنتج",
-      "formulation.ageGroup": "الفئة العمرية",
-      "formulation.therapeuticPurpose": "الغرض العلاجي",
-      "formulation.ingredients": "المكونات",
-      "formulation.fragrance": "العطر",
-      "formulation.targetCountry": "البلد المستهدف",
-      "formulation.phLevel": "مستوى الحموضة",
-      "formulation.healthLicense": "حالة الترخيص الصحي",
-      
-      // Age Groups
-      "age.children": "الأطفال",
-      "age.adults": "البالغون",
-      "age.elderly": "كبار السن",
-      "age.allAges": "جميع الأعمار",
-      
-      // Therapeutic Purposes
-      "therapeutic.therapeutic": "علاجي",
-      "therapeutic.cosmetic": "تجميلي",
-      "therapeutic.protective": "وقائي",
-      
-      // Product Types
-      "product.therapeuticSoap": "صابون علاجي",
-      "product.medicalLotion": "لوشن طبي",
-      "product.exfoliatingBeads": "حبيبات التقشير",
-      "product.bodyScrub": "مقشر الجسم",
-      "product.showerGel": "جل الاستحمام",
-      "product.shampoo": "شامبو",
-      "product.conditioner": "بلسم",
-      
-      // Ingredient Categories
-      "category.base": "المكونات الأساسية",
-      "category.active": "المكونات النشطة",
-      "category.texture": "محسنات الملمس",
-      "category.fragrance": "العطور",
-      "category.vitamin": "الفيتامينات",
-      "category.mineral": "المعادن",
-      "category.nutraceutical": "المكملات الغذائية",
-      "category.exfoliant": "مواد التقشير",
-      
-      // Omani Ingredients
-      "omani.saffron": "الزعفران العماني",
-      "omani.frankincense": "اللبان العماني",
-      "omani.rose": "الورد العماني",
-      "omani.oud": "العود العماني",
-      "omani.musk": "المسك العماني",
-      "omani.rosemary": "إكليل الجبل",
+      // About Page
+      "about.title": "من نحن",
+      "about.subtitle": "نقود صناعة مستحضرات التجميل الصيدلانية بتراث عماني ومعايير عالمية",
+      "about.overview.title": "من نحن",
+      "about.overview.p1": "صناعة الفضاء للابتكار هي شركة رائدة في تصنيع مستحضرات التجميل الصيدلانية مقرها في عمان. نحن متخصصون في إنتاج منتجات تجميلية عالية الجودة ومعتمدة طبياً تجمع بين المكونات الطبيعية العمانية التقليدية والعلوم الصيدلانية الحديثة.",
+      "about.overview.p2": "ينتج مصنعنا الحديث صابون علاجي، لوشن طبي، جل استحمام، ومقشرات جسم مصممة خصيصاً لمختلف حالات البشرة بما في ذلك الأكزيما، الصدفية، والبشرة الحساسة. جميع منتجاتنا مرخصة من وزارة الصحة وتتوافق مع المعايير الصيدلانية الدولية.",
+      "about.overview.p3": "نخدم ثلاثة أسواق متميزة: عملاء B2B الباحثين عن تركيبات مخصصة، مستهلكي B2C الباحثين عن مستحضرات تجميل صيدلانية متميزة، وشركاء التصنيع التعاقدي الذين يحتاجون إلى قدرات إنتاج موثوقة.",
+      "about.vision.title": "رؤيتنا",
+      "about.vision.content": "أن نصبح الشركة الرائدة في تصنيع مستحضرات التجميل الصيدلانية في الشرق الأوسط، ومعترف بها عالمياً لتركيباتنا المبتكرة التي تمزج التراث الطبيعي العماني مع العلوم الصيدلانية المتطورة.",
+      "about.mission.title": "مهمتنا",
+      "about.mission.content": "توفير منتجات تجميل صيدلانية آمنة وفعالة وعالية الجودة تحسن صحة البشرة والرفاهية، مع الحفاظ على التراث الطبيعي الغني لعمان وتعزيزه من خلال ممارسات التوريد والتصنيع المستدامة.",
+      "about.values.title": "قيمنا الأساسية",
+      "about.values.quality.title": "التميز في الجودة",
+      "about.values.quality.desc": "التزام لا هوادة فيه بالجودة الصيدلانية في كل منتج",
+      "about.values.innovation.title": "الابتكار",
+      "about.values.innovation.desc": "البحث والتطوير المستمر لإنشاء تركيبات رائدة",
+      "about.values.sustainability.title": "الاستدامة",
+      "about.values.sustainability.desc": "التوريد المسؤول وعمليات التصنيع الصديقة للبيئة",
+      "about.values.customer.title": "التركيز على العملاء",
+      "about.values.customer.desc": "ملتزمون بتجاوز توقعات العملاء بحلول شخصية",
+      "about.expertise.title": "خبرتنا",
+      "about.expertise.ingredients": "مكونات صيدلانية",
+      "about.expertise.fragrances": "عطور عمانية طبيعية",
+      "about.expertise.countries": "امتثال دولي",
+      "about.expertise.compliance.title": "الامتثال التنظيمي",
+      "about.expertise.compliance.desc": "نحافظ على الامتثال للوائح وزارة الصحة في أكثر من 17 دولة، مما يضمن أن منتجاتنا تلبي أعلى المعايير الدولية للسلامة والفعالية والجودة.",
+      "about.heritage.title": "التراث الطبيعي العماني",
+      "about.heritage.content": "نفخر بدمج أفضل المكونات الطبيعية العمانية في تركيباتنا الصيدلانية. هذه المكونات الثمينة استخدمت لقرون وهي الآن مدعومة بالعلم الحديث.",
     }
   }
 };
