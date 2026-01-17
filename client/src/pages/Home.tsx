@@ -253,6 +253,99 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Confidentiality Assurance Section */}
+      <section className="bg-gradient-to-br from-primary/5 to-secondary/5 py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <Shield className="w-20 h-20 text-primary mx-auto mb-6" />
+              <h2 className="font-display text-4xl md:text-5xl mb-6 text-foreground">
+                {i18n.language === 'ar' ? 'حماية تركيباتك - ضمان كامل' : 'Your Formulations Protected - Full Guarantee'}
+              </h2>
+              <p className="text-xl text-muted-foreground">
+                {i18n.language === 'ar'
+                  ? 'نحن نفهم أن تركيباتك هي أصولك الأكثر قيمة. لهذا السبب نضمن الحماية الكاملة'
+                  : 'We understand your formulations are your most valuable assets. That\'s why we guarantee complete protection'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="p-8 shadow-luxury border-2 border-primary/20">
+                <div className="flex items-start gap-4">
+                  <FileCheck className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
+                  <div>
+                    <h3 className="font-display text-xl mb-3 text-foreground">
+                      {i18n.language === 'ar' ? 'اتفاقية عدم الإفشاء (NDA)' : 'Non-Disclosure Agreement (NDA)'}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'يتم توقيع اتفاقية عدم إفشاء ملزمة قانونياً مع كل عميل قبل البدء في أي مشروع'
+                        : 'A legally binding NDA is signed with every client before starting any project'}
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-8 shadow-luxury border-2 border-primary/20">
+                <div className="flex items-start gap-4">
+                  <Shield className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
+                  <div>
+                    <h3 className="font-display text-xl mb-3 text-foreground">
+                      {i18n.language === 'ar' ? 'سرية كاملة' : 'Complete Confidentiality'}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'جميع التركيبات والمكونات سرية تماماً ولن يتم مشاركتها أو الكشف عنها لأي طرف ثالث'
+                        : 'All formulations and ingredients are completely confidential and will never be shared or disclosed to any third party'}
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-8 shadow-luxury border-2 border-primary/20">
+                <div className="flex items-start gap-4">
+                  <FileCheck className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
+                  <div>
+                    <h3 className="font-display text-xl mb-3 text-foreground">
+                      {i18n.language === 'ar' ? 'حماية الملكية الفكرية' : 'Intellectual Property Protection'}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'تركيباتك ملكك الحصري - نحن نحمي حقوقك الفكرية بالكامل'
+                        : 'Your formulations are your exclusive property - we fully protect your intellectual property rights'}
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-8 shadow-luxury border-2 border-primary/20">
+                <div className="flex items-start gap-4">
+                  <Shield className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
+                  <div>
+                    <h3 className="font-display text-xl mb-3 text-foreground">
+                      {i18n.language === 'ar' ? 'لا مشاركة - لا إفشاء' : 'No Sharing - No Disclosure'}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'نضمن عدم استخدام أو مشاركة أي جزء من تركيباتك مع أي عميل آخر'
+                        : 'We guarantee no part of your formulations will be used or shared with any other client'}
+                    </p>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            <div className="mt-12 p-8 bg-primary/10 rounded-2xl border-2 border-primary/30">
+              <p className="text-center text-lg text-foreground font-semibold">
+                {i18n.language === 'ar'
+                  ? '🔒 ضمان 100%: جميع التركيبات غير قابلة للتفاوض وغير قابلة للإفشاء - محمية بموجب اتفاقية قانونية ملزمة'
+                  : '🔒 100% Guarantee: All formulations are non-negotiable and non-disclosable - protected under legally binding agreement'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="container mx-auto px-4 py-20">
         <div className="max-w-3xl mx-auto text-center">

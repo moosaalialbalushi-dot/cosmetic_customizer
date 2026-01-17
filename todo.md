@@ -128,3 +128,6 @@
 - [x] Add pharmaceutical-grade ingredients category
 - [x] Add international fragrances with Omani preference highlighting
 - [x] Add special specifications tab (Baby-safe, Sulfate-free, Paraben-free, Phosphate-free, Hypoallergenic)
+- [x] Add confidentiality and NDA assurance section to homepage
+- [x] Add confidentiality policy to About page
+- [x] Add confidentiality notice to Formulation Builder page

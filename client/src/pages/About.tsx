@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigation } from '@/components/Navigation';
 import { Card } from '@/components/ui/card';
-import { Target, Eye, Award, Users, Globe, Leaf } from 'lucide-react';
+import { Target, Eye, Award, Users, Globe, Leaf, Shield, FileCheck } from 'lucide-react';
 
 /**
  * About Us Page - Innovation Space Industry
@@ -218,6 +218,109 @@ export default function About() {
                 </div>
               </div>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Confidentiality & NDA Policy */}
+      <section className="bg-gradient-to-br from-primary/5 to-secondary/5 py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <div className="inline-block p-6 bg-primary/10 rounded-full mb-6">
+                <Shield className="w-16 h-16 text-primary" />
+              </div>
+              <h2 className="font-display text-4xl md:text-5xl mb-6 text-foreground">
+                {i18n.language === 'ar' ? 'سياسة السرية وعدم الإفشاء' : 'Confidentiality & NDA Policy'}
+              </h2>
+              <p className="text-xl text-muted-foreground">
+                {i18n.language === 'ar'
+                  ? 'التزامنا بحماية ملكيتك الفكرية وسرية تركيباتك'
+                  : 'Our Commitment to Protecting Your Intellectual Property and Formulation Confidentiality'}
+              </p>
+            </div>
+
+            <Card className="p-10 shadow-luxury border-2 border-primary/20 mb-8">
+              <h3 className="font-display text-2xl mb-6 text-foreground text-center">
+                {i18n.language === 'ar' ? 'ضماناتنا لك' : 'Our Guarantees to You'}
+              </h3>
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="p-2 bg-primary/10 rounded-full flex-shrink-0 mt-1">
+                    <FileCheck className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-lg text-foreground mb-2">
+                      {i18n.language === 'ar' ? '1. اتفاقية عدم إفشاء ملزمة قانونياً' : '1. Legally Binding Non-Disclosure Agreement'}
+                    </h4>
+                    <p className="text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'يتم توقيع اتفاقية عدم إفشاء (NDA) مع كل عميل قبل البدء في أي مشروع تصنيع. هذه الاتفاقية ملزمة قانونياً وتضمن عدم مشاركة أو استخدام أي جزء من تركيباتك مع أي طرف آخر.'
+                        : 'A Non-Disclosure Agreement (NDA) is signed with every client before starting any manufacturing project. This agreement is legally binding and ensures that no part of your formulations will be shared or used with any other party.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-2 bg-primary/10 rounded-full flex-shrink-0 mt-1">
+                    <Shield className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-lg text-foreground mb-2">
+                      {i18n.language === 'ar' ? '2. جميع التركيبات غير قابلة للتفاوض' : '2. All Formulations Are Non-Negotiable'}
+                    </h4>
+                    <p className="text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'تركيباتك ملكك الحصري. لن نناقش أو نشارك أي تفاصيل عن تركيباتك مع أي عميل آخر أو منافس. كل تركيبة فريدة ومحمية بالكامل.'
+                        : 'Your formulations are your exclusive property. We will never discuss or share any details about your formulations with any other client or competitor. Each formulation is unique and fully protected.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-2 bg-primary/10 rounded-full flex-shrink-0 mt-1">
+                    <FileCheck className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-lg text-foreground mb-2">
+                      {i18n.language === 'ar' ? '3. لا إفشاء للمكونات' : '3. No Ingredient Disclosure'}
+                    </h4>
+                    <p className="text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'لن يتم الكشف عن أي مكون أو نسبة أو طريقة تحضير مستخدمة في تركيباتك. جميع المعلومات الفنية والتركيبات محفوظة بسرية تامة.'
+                        : 'No ingredient, percentage, or preparation method used in your formulations will be disclosed. All technical information and formulations are kept in complete confidentiality.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-2 bg-primary/10 rounded-full flex-shrink-0 mt-1">
+                    <Shield className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-lg text-foreground mb-2">
+                      {i18n.language === 'ar' ? '4. حماية الملكية الفكرية' : '4. Intellectual Property Protection'}
+                    </h4>
+                    <p className="text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'نحن نحترم ونحمي حقوق الملكية الفكرية لجميع عملائنا. تركيباتك هي أصولك الفكرية ونحن نضمن عدم استخدامها أو نسخها أو تعديلها دون إذنك الكتابي.'
+                        : 'We respect and protect the intellectual property rights of all our clients. Your formulations are your intellectual assets and we guarantee they will not be used, copied, or modified without your written permission.'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            <div className="bg-primary text-primary-foreground rounded-2xl p-8 text-center">
+              <h3 className="font-display text-2xl mb-4">
+                {i18n.language === 'ar' ? '🔒 ضمان 100%' : '🔒 100% Guarantee'}
+              </h3>
+              <p className="text-lg">
+                {i18n.language === 'ar'
+                  ? 'جميع التركيبات غير قابلة للتفاوض وغير قابلة للإفشاء • محمية بموجب اتفاقية قانونية ملزمة'
+                  : 'All Formulations Are Non-Negotiable and Non-Disclosable • Protected Under Legally Binding Agreement'}
+              </p>
+            </div>
           </div>
         </div>
       </section>

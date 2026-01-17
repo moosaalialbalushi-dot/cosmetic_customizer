@@ -270,6 +270,20 @@ export default function FormulationBuilder() {
         </div>
       </section>
 
+      {/* Confidentiality Notice */}
+      <section className="bg-primary/5 border-y border-primary/20 py-6">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto flex items-center gap-4 justify-center text-center flex-wrap">
+            <ShieldCheck className="w-8 h-8 text-primary flex-shrink-0" />
+            <p className="text-base font-semibold text-foreground">
+              {i18n.language === 'ar'
+                ? '🔒 جميع التركيبات محمية بالكامل • غير قابلة للإفشاء • غير قابلة للتفاوض • محمية باتفاقية NDA قانونية'
+                : '🔒 All Formulations Fully Protected • Non-Disclosable • Non-Negotiable • Protected Under Legal NDA'}
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Main Builder Section */}
       <section className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
