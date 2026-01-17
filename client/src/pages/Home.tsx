@@ -1,4 +1,6 @@
 import { useState, useMemo } from 'react';
+import { useAuth } from "@/_core/hooks/useAuth";
+import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -130,6 +132,9 @@ const PERFUMES: Perfume[] = [
 ];
 
 export default function Home() {
+  const { user, isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
+  
   const [selectedIngredients, setSelectedIngredients] = useState<Set<string>>(
     new Set(['shea-butter', 'jojoba-oil', 'rose-extract', 'green-tea'])
   );
@@ -374,12 +379,39 @@ export default function Home() {
 
                   {/* Action buttons */}
                   <div className="w-full space-y-3">
-                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                      Save Formula
-                    </Button>
-                    <Button variant="outline" className="w-full">
-                      Export Recipe
-                    </Button>
+                    {isAuthenticated ? (
+                      <>
+                        <Button 
+                          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+                          onClick={() => setLocation('/b2b/formulations/new')}
+                        >
+                          Create B2B Formulation
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          className="w-full"
+                          onClick={() => setLocation('/b2b/formulations')}
+                        >
+                          View My Formulations
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button 
+                          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+                          onClick={() => window.location.href = '/api/oauth/login'}
+                        >
+                          Sign In to Create
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          className="w-full"
+                          onClick={() => setLocation('/b2b/register')}
+                        >
+                          Register B2B Account
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
               </Card>
