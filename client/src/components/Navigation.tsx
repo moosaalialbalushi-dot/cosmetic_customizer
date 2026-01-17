@@ -17,31 +17,29 @@ export function Navigation() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo/Brand */}
           <Link href="/">
-            <a className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <span className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
               <span className="font-display text-xl md:text-2xl font-bold text-foreground">
                 {t('companyName')}
               </span>
-            </a>
+            </span>
           </Link>
 
           {/* Navigation Links */}
           <div className="flex items-center gap-6">
             <Link href="/">
-              <a className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+              <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                 {t('home')}
-              </a>
+              </span>
             </Link>
             <Link href="/about">
-              <a className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+              <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                 {t('about')}
-              </a>
+              </span>
             </Link>
             <Link href="/b2b/register">
-              <a>
-                <Button variant="outline" size="sm">
-                  {t('b2b.register')}
-                </Button>
-              </a>
+              <Button variant="outline" size="sm">
+                {t('b2b.register')}
+              </Button>
             </Link>
             <LanguageSwitcher />
           </div>
