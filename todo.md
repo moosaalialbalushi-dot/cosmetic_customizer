@@ -156,3 +156,9 @@
 - [x] Create Contact page (/contact) with contact form and information
 - [x] Simplify homepage to be concise with links to new pages
 - [x] Update Navigation component with new pages
+
+## Formulation Builder Enhancements (Phase 2)
+- [x] Filter ingredients based on selected product type (e.g., Detergent shows only cleaning-related ingredients)
+- [x] Create ready-made formula templates for each product type as starting points
+- [x] Add product images to formulation builder product type selector
+- [x] Add product images to Products page for each category

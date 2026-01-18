@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigation } from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
@@ -9,22 +9,25 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
-import { CheckCircle2, Beaker, Droplet, Wind, Save, Download, Sparkles, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Beaker, Droplet, Wind, Save, Download, Sparkles, ShieldCheck, Wand2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 /**
  * Formulation Builder - Comprehensive pharmaceutical cosmetic formula creator
+ * With ingredient filtering by product type and ready-made formula templates
  */
 
 interface Ingredient {
   id: string;
   name: string;
   nameAr: string;
-  category: 'base' | 'active' | 'vitamin' | 'mineral' | 'pharmaceutical' | 'exfoliant' | 'clay';
+  category: 'base' | 'active' | 'vitamin' | 'mineral' | 'pharmaceutical' | 'exfoliant' | 'clay' | 'surfactant';
   percentage: number;
   description: string;
   descriptionAr: string;
   isCustom?: boolean;
+  // Product type compatibility
+  productTypes: string[];
 }
 
 interface Fragrance {
@@ -49,74 +52,106 @@ interface Specification {
   isCustom?: boolean;
 }
 
+interface ProductType {
+  id: string;
+  name: string;
+  nameAr: string;
+  image: string;
+  description: string;
+  descriptionAr: string;
+}
+
+interface ReadyMadeFormula {
+  id: string;
+  name: string;
+  nameAr: string;
+  productType: string;
+  description: string;
+  descriptionAr: string;
+  ingredients: { id: string; percentage: number }[];
+  fragrance: string;
+  specifications: string[];
+}
+
+const PRODUCT_TYPES: ProductType[] = [
+  { id: 'soap', name: 'Therapeutic Soap', nameAr: 'صابون علاجي', image: '/images/products/soap.jpg', description: 'Medicated cleansing bars', descriptionAr: 'قوالب تنظيف طبية' },
+  { id: 'lotion', name: 'Medical Lotion', nameAr: 'لوشن طبي', image: '/images/products/lotion.jpg', description: 'Therapeutic body care', descriptionAr: 'عناية علاجية بالجسم' },
+  { id: 'shower-gel', name: 'Shower Gel', nameAr: 'جل استحمام', image: '/images/products/shower-gel.jpg', description: 'Gentle cleansing gel', descriptionAr: 'جل تنظيف لطيف' },
+  { id: 'scrub', name: 'Exfoliating Scrub', nameAr: 'مقشر', image: '/images/products/scrub.jpg', description: 'Natural exfoliation', descriptionAr: 'تقشير طبيعي' },
+  { id: 'shampoo', name: 'Shampoo', nameAr: 'شامبو', image: '/images/products/shampoo.jpg', description: 'Hair care formula', descriptionAr: 'تركيبة العناية بالشعر' },
+  { id: 'conditioner', name: 'Conditioner', nameAr: 'بلسم', image: '/images/products/conditioner.jpg', description: 'Deep conditioning', descriptionAr: 'ترطيب عميق' },
+  { id: 'detergent', name: 'Detergent', nameAr: 'منظف', image: '/images/products/detergent.jpg', description: 'Eco-friendly cleaning', descriptionAr: 'تنظيف صديق للبيئة' },
+];
+
+// Ingredients with product type compatibility
 const INGREDIENTS: Ingredient[] = [
-  // Base Ingredients
-  { id: 'shea-butter', name: 'Shea Butter', nameAr: 'زبدة الشيا', category: 'base', percentage: 30, description: 'Rich moisturizing base', descriptionAr: 'قاعدة مرطبة غنية' },
-  { id: 'jojoba-oil', name: 'Jojoba Oil', nameAr: 'زيت الجوجوبا', category: 'base', percentage: 25, description: 'Lightweight hydration', descriptionAr: 'ترطيب خفيف' },
-  { id: 'coconut-oil', name: 'Coconut Oil', nameAr: 'زيت جوز الهند', category: 'base', percentage: 20, description: 'Deep nourishment', descriptionAr: 'تغذية عميقة' },
-  { id: 'argan-oil', name: 'Argan Oil', nameAr: 'زيت الأرغان', category: 'base', percentage: 20, description: 'Anti-aging properties', descriptionAr: 'خصائص مضادة للشيخوخة' },
-  { id: 'olive-oil', name: 'Olive Oil', nameAr: 'زيت الزيتون', category: 'base', percentage: 18, description: 'Mediterranean nourishment', descriptionAr: 'تغذية متوسطية' },
-  { id: 'other-base', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'base', percentage: 10, description: 'Custom base ingredient', descriptionAr: 'مكون قاعدة مخصص', isCustom: true },
+  // Base Ingredients - Most are universal
+  { id: 'shea-butter', name: 'Shea Butter', nameAr: 'زبدة الشيا', category: 'base', percentage: 30, description: 'Rich moisturizing base', descriptionAr: 'قاعدة مرطبة غنية', productTypes: ['soap', 'lotion', 'scrub'] },
+  { id: 'jojoba-oil', name: 'Jojoba Oil', nameAr: 'زيت الجوجوبا', category: 'base', percentage: 25, description: 'Lightweight hydration', descriptionAr: 'ترطيب خفيف', productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner'] },
+  { id: 'coconut-oil', name: 'Coconut Oil', nameAr: 'زيت جوز الهند', category: 'base', percentage: 20, description: 'Deep nourishment', descriptionAr: 'تغذية عميقة', productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner'] },
+  { id: 'argan-oil', name: 'Argan Oil', nameAr: 'زيت الأرغان', category: 'base', percentage: 20, description: 'Anti-aging properties', descriptionAr: 'خصائص مضادة للشيخوخة', productTypes: ['soap', 'lotion', 'shampoo', 'conditioner'] },
+  { id: 'olive-oil', name: 'Olive Oil', nameAr: 'زيت الزيتون', category: 'base', percentage: 18, description: 'Mediterranean nourishment', descriptionAr: 'تغذية متوسطية', productTypes: ['soap', 'lotion', 'shower-gel', 'scrub'] },
+  { id: 'castor-oil', name: 'Castor Oil', nameAr: 'زيت الخروع', category: 'base', percentage: 15, description: 'Cleansing & conditioning', descriptionAr: 'تنظيف وترطيب', productTypes: ['soap', 'shampoo', 'conditioner'] },
+  { id: 'glycerin', name: 'Glycerin', nameAr: 'الجليسرين', category: 'base', percentage: 10, description: 'Humectant moisturizer', descriptionAr: 'مرطب مرطب', productTypes: ['soap', 'lotion', 'shower-gel', 'shampoo', 'conditioner', 'detergent'] },
+  { id: 'other-base', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'base', percentage: 10, description: 'Custom base ingredient', descriptionAr: 'مكون قاعدة مخصص', isCustom: true, productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner', 'detergent'] },
   
   // Active Ingredients
-  { id: 'rose-extract', name: 'Rose Extract', nameAr: 'مستخلص الورد', category: 'active', percentage: 15, description: 'Antioxidant & soothing', descriptionAr: 'مضاد أكسدة ومهدئ' },
-  { id: 'green-tea', name: 'Green Tea Extract', nameAr: 'مستخلص الشاي الأخضر', category: 'active', percentage: 12, description: 'Protective & refreshing', descriptionAr: 'حماية وانتعاش' },
-  { id: 'aloe-vera', name: 'Aloe Vera', nameAr: 'الصبار', category: 'active', percentage: 10, description: 'Healing & calming', descriptionAr: 'شفاء وتهدئة' },
-  { id: 'chamomile', name: 'Chamomile Extract', nameAr: 'مستخلص البابونج', category: 'active', percentage: 10, description: 'Soothing & anti-inflammatory', descriptionAr: 'مهدئ ومضاد للالتهابات' },
-  { id: 'hyaluronic-acid', name: 'Hyaluronic Acid', nameAr: 'حمض الهيالورونيك', category: 'active', percentage: 8, description: 'Deep hydration', descriptionAr: 'ترطيب عميق' },
-  { id: 'niacinamide', name: 'Niacinamide', nameAr: 'نياسيناميد', category: 'active', percentage: 8, description: 'Brightening & pore refining', descriptionAr: 'تفتيح وتنقية المسام' },
-  { id: 'retinol', name: 'Retinol', nameAr: 'ريتينول', category: 'active', percentage: 5, description: 'Anti-aging powerhouse', descriptionAr: 'قوة مضادة للشيخوخة' },
-  { id: 'other-active', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'active', percentage: 10, description: 'Custom active ingredient', descriptionAr: 'مكون نشط مخصص', isCustom: true },
+  { id: 'rose-extract', name: 'Rose Extract', nameAr: 'مستخلص الورد', category: 'active', percentage: 15, description: 'Antioxidant & soothing', descriptionAr: 'مضاد أكسدة ومهدئ', productTypes: ['soap', 'lotion', 'shower-gel', 'scrub'] },
+  { id: 'green-tea', name: 'Green Tea Extract', nameAr: 'مستخلص الشاي الأخضر', category: 'active', percentage: 12, description: 'Protective & refreshing', descriptionAr: 'حماية وانتعاش', productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo'] },
+  { id: 'aloe-vera', name: 'Aloe Vera', nameAr: 'الصبار', category: 'active', percentage: 10, description: 'Healing & calming', descriptionAr: 'شفاء وتهدئة', productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner'] },
+  { id: 'chamomile', name: 'Chamomile Extract', nameAr: 'مستخلص البابونج', category: 'active', percentage: 10, description: 'Soothing & anti-inflammatory', descriptionAr: 'مهدئ ومضاد للالتهابات', productTypes: ['soap', 'lotion', 'shower-gel', 'shampoo'] },
+  { id: 'hyaluronic-acid', name: 'Hyaluronic Acid', nameAr: 'حمض الهيالورونيك', category: 'active', percentage: 8, description: 'Deep hydration', descriptionAr: 'ترطيب عميق', productTypes: ['lotion', 'shower-gel'] },
+  { id: 'niacinamide', name: 'Niacinamide', nameAr: 'نياسيناميد', category: 'active', percentage: 8, description: 'Brightening & pore refining', descriptionAr: 'تفتيح وتنقية المسام', productTypes: ['soap', 'lotion'] },
+  { id: 'keratin', name: 'Keratin', nameAr: 'كيراتين', category: 'active', percentage: 10, description: 'Hair strengthening', descriptionAr: 'تقوية الشعر', productTypes: ['shampoo', 'conditioner'] },
+  { id: 'biotin', name: 'Biotin', nameAr: 'بيوتين', category: 'active', percentage: 5, description: 'Hair growth support', descriptionAr: 'دعم نمو الشعر', productTypes: ['shampoo', 'conditioner'] },
+  { id: 'other-active', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'active', percentage: 10, description: 'Custom active ingredient', descriptionAr: 'مكون نشط مخصص', isCustom: true, productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner', 'detergent'] },
   
   // Vitamins
-  { id: 'vitamin-a', name: 'Vitamin A', nameAr: 'فيتامين A', category: 'vitamin', percentage: 7, description: 'Skin renewal', descriptionAr: 'تجديد البشرة' },
-  { id: 'vitamin-b3', name: 'Vitamin B3 (Niacin)', nameAr: 'فيتامين B3', category: 'vitamin', percentage: 6, description: 'Barrier support', descriptionAr: 'دعم الحاجز' },
-  { id: 'vitamin-b5', name: 'Vitamin B5 (Panthenol)', nameAr: 'فيتامين B5', category: 'vitamin', percentage: 6, description: 'Hydration boost', descriptionAr: 'تعزيز الترطيب' },
-  { id: 'vitamin-b12', name: 'Vitamin B12', nameAr: 'فيتامين B12', category: 'vitamin', percentage: 5, description: 'Cell regeneration', descriptionAr: 'تجديد الخلايا' },
-  { id: 'vitamin-c', name: 'Vitamin C', nameAr: 'فيتامين C', category: 'vitamin', percentage: 7, description: 'Brightening', descriptionAr: 'تفتيح' },
-  { id: 'vitamin-d', name: 'Vitamin D', nameAr: 'فيتامين D', category: 'vitamin', percentage: 5, description: 'Skin health', descriptionAr: 'صحة البشرة' },
-  { id: 'vitamin-e', name: 'Vitamin E', nameAr: 'فيتامين E', category: 'vitamin', percentage: 8, description: 'Antioxidant protection', descriptionAr: 'حماية مضادة للأكسدة' },
-  { id: 'vitamin-k', name: 'Vitamin K', nameAr: 'فيتامين K', category: 'vitamin', percentage: 4, description: 'Dark circle reduction', descriptionAr: 'تقليل الهالات السوداء' },
-  { id: 'other-vitamin', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'vitamin', percentage: 5, description: 'Custom vitamin', descriptionAr: 'فيتامين مخصص', isCustom: true },
+  { id: 'vitamin-a', name: 'Vitamin A', nameAr: 'فيتامين A', category: 'vitamin', percentage: 7, description: 'Skin renewal', descriptionAr: 'تجديد البشرة', productTypes: ['soap', 'lotion', 'shower-gel'] },
+  { id: 'vitamin-b3', name: 'Vitamin B3 (Niacin)', nameAr: 'فيتامين B3', category: 'vitamin', percentage: 6, description: 'Barrier support', descriptionAr: 'دعم الحاجز', productTypes: ['soap', 'lotion', 'shower-gel'] },
+  { id: 'vitamin-b5', name: 'Vitamin B5 (Panthenol)', nameAr: 'فيتامين B5', category: 'vitamin', percentage: 6, description: 'Hydration boost', descriptionAr: 'تعزيز الترطيب', productTypes: ['soap', 'lotion', 'shower-gel', 'shampoo', 'conditioner'] },
+  { id: 'vitamin-c', name: 'Vitamin C', nameAr: 'فيتامين C', category: 'vitamin', percentage: 7, description: 'Brightening', descriptionAr: 'تفتيح', productTypes: ['soap', 'lotion', 'shower-gel'] },
+  { id: 'vitamin-e', name: 'Vitamin E', nameAr: 'فيتامين E', category: 'vitamin', percentage: 8, description: 'Antioxidant protection', descriptionAr: 'حماية مضادة للأكسدة', productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner'] },
+  { id: 'other-vitamin', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'vitamin', percentage: 5, description: 'Custom vitamin', descriptionAr: 'فيتامين مخصص', isCustom: true, productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner', 'detergent'] },
   
   // Minerals
-  { id: 'zinc-oxide', name: 'Zinc Oxide', nameAr: 'أكسيد الزنك', category: 'mineral', percentage: 5, description: 'UV protection', descriptionAr: 'حماية من الأشعة فوق البنفسجية' },
-  { id: 'magnesium', name: 'Magnesium', nameAr: 'المغنيسيوم', category: 'mineral', percentage: 4, description: 'Skin repair', descriptionAr: 'إصلاح البشرة' },
-  { id: 'selenium', name: 'Selenium', nameAr: 'السيلينيوم', category: 'mineral', percentage: 3, description: 'Antioxidant mineral', descriptionAr: 'معدن مضاد للأكسدة' },
-  { id: 'copper', name: 'Copper Peptides', nameAr: 'ببتيدات النحاس', category: 'mineral', percentage: 3, description: 'Collagen production', descriptionAr: 'إنتاج الكولاجين' },
-  { id: 'other-mineral', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'mineral', percentage: 3, description: 'Custom mineral', descriptionAr: 'معدن مخصص', isCustom: true },
+  { id: 'zinc-oxide', name: 'Zinc Oxide', nameAr: 'أكسيد الزنك', category: 'mineral', percentage: 5, description: 'UV protection', descriptionAr: 'حماية من الأشعة فوق البنفسجية', productTypes: ['soap', 'lotion'] },
+  { id: 'magnesium', name: 'Magnesium', nameAr: 'المغنيسيوم', category: 'mineral', percentage: 4, description: 'Skin repair', descriptionAr: 'إصلاح البشرة', productTypes: ['soap', 'lotion', 'shower-gel'] },
+  { id: 'selenium', name: 'Selenium', nameAr: 'السيلينيوم', category: 'mineral', percentage: 3, description: 'Antioxidant mineral', descriptionAr: 'معدن مضاد للأكسدة', productTypes: ['soap', 'lotion', 'shampoo'] },
+  { id: 'other-mineral', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'mineral', percentage: 3, description: 'Custom mineral', descriptionAr: 'معدن مخصص', isCustom: true, productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner', 'detergent'] },
   
   // Pharmaceutical Grade
-  { id: 'salicylic-acid', name: 'Salicylic Acid', nameAr: 'حمض الساليسيليك', category: 'pharmaceutical', percentage: 2, description: 'Acne treatment', descriptionAr: 'علاج حب الشباب' },
-  { id: 'glycolic-acid', name: 'Glycolic Acid', nameAr: 'حمض الجليكوليك', category: 'pharmaceutical', percentage: 5, description: 'Chemical exfoliation', descriptionAr: 'تقشير كيميائي' },
-  { id: 'lactic-acid', name: 'Lactic Acid', nameAr: 'حمض اللاكتيك', category: 'pharmaceutical', percentage: 4, description: 'Gentle exfoliation', descriptionAr: 'تقشير لطيف' },
-  { id: 'azelaic-acid', name: 'Azelaic Acid', nameAr: 'حمض الأزيليك', category: 'pharmaceutical', percentage: 3, description: 'Pigmentation treatment', descriptionAr: 'علاج التصبغ' },
-  { id: 'ceramides', name: 'Ceramides', nameAr: 'سيراميد', category: 'pharmaceutical', percentage: 6, description: 'Barrier repair', descriptionAr: 'إصلاح الحاجز' },
-  { id: 'peptides', name: 'Peptides Complex', nameAr: 'مركب الببتيدات', category: 'pharmaceutical', percentage: 5, description: 'Anti-aging', descriptionAr: 'مضاد للشيخوخة' },
-  { id: 'collagen', name: 'Hydrolyzed Collagen', nameAr: 'كولاجين محلل', category: 'pharmaceutical', percentage: 7, description: 'Firmness & elasticity', descriptionAr: 'صلابة ومرونة' },
-  { id: 'other-pharma', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'pharmaceutical', percentage: 5, description: 'Custom pharmaceutical ingredient', descriptionAr: 'مكون صيدلاني مخصص', isCustom: true },
+  { id: 'salicylic-acid', name: 'Salicylic Acid', nameAr: 'حمض الساليسيليك', category: 'pharmaceutical', percentage: 2, description: 'Acne treatment', descriptionAr: 'علاج حب الشباب', productTypes: ['soap', 'lotion', 'shower-gel', 'shampoo'] },
+  { id: 'glycolic-acid', name: 'Glycolic Acid', nameAr: 'حمض الجليكوليك', category: 'pharmaceutical', percentage: 5, description: 'Chemical exfoliation', descriptionAr: 'تقشير كيميائي', productTypes: ['soap', 'lotion', 'scrub'] },
+  { id: 'lactic-acid', name: 'Lactic Acid', nameAr: 'حمض اللاكتيك', category: 'pharmaceutical', percentage: 4, description: 'Gentle exfoliation', descriptionAr: 'تقشير لطيف', productTypes: ['soap', 'lotion', 'scrub'] },
+  { id: 'ceramides', name: 'Ceramides', nameAr: 'سيراميد', category: 'pharmaceutical', percentage: 6, description: 'Barrier repair', descriptionAr: 'إصلاح الحاجز', productTypes: ['soap', 'lotion', 'shower-gel', 'shampoo', 'conditioner'] },
+  { id: 'collagen', name: 'Hydrolyzed Collagen', nameAr: 'كولاجين محلل', category: 'pharmaceutical', percentage: 7, description: 'Firmness & elasticity', descriptionAr: 'صلابة ومرونة', productTypes: ['soap', 'lotion', 'shower-gel'] },
+  { id: 'other-pharma', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'pharmaceutical', percentage: 5, description: 'Custom pharmaceutical ingredient', descriptionAr: 'مكون صيدلاني مخصص', isCustom: true, productTypes: ['soap', 'lotion', 'shower-gel', 'scrub', 'shampoo', 'conditioner', 'detergent'] },
   
-  // Natural Exfoliating Beads (Biodegradable & Eco-Friendly)
-  { id: 'jojoba-beads', name: 'Jojoba Beads', nameAr: 'حبيبات الجوجوبا', category: 'exfoliant', percentage: 5, description: 'Biodegradable, gentle, round beads', descriptionAr: 'قابلة للتحلل، لطيفة، حبيبات مستديرة' },
-  { id: 'rice-powder', name: 'Rice Powder', nameAr: 'مسحوق الأرز', category: 'exfoliant', percentage: 4, description: 'Gentle for sensitive skin', descriptionAr: 'لطيف للبشرة الحساسة' },
-  { id: 'oatmeal-powder', name: 'Colloidal Oatmeal', nameAr: 'مسحوق الشوفان', category: 'exfoliant', percentage: 5, description: 'Soothing & exfoliating', descriptionAr: 'مهدئ ومقشر' },
-  { id: 'sugar-scrub', name: 'Sugar Crystals', nameAr: 'بلورات السكر', category: 'exfoliant', percentage: 10, description: 'Natural, dissolves easily', descriptionAr: 'طبيعي، يذوب بسهولة' },
-  { id: 'salt-scrub', name: 'Sea Salt Crystals', nameAr: 'بلورات ملح البحر', category: 'exfoliant', percentage: 10, description: 'Mineral-rich exfoliation', descriptionAr: 'تقشير غني بالمعادن' },
-  { id: 'coffee-grounds', name: 'Coffee Grounds', nameAr: 'مسحوق القهوة', category: 'exfoliant', percentage: 6, description: 'Energizing, antioxidant', descriptionAr: 'منشط، مضاد أكسدة' },
-  { id: 'walnut-shell', name: 'Walnut Shell Powder', nameAr: 'مسحوق قشر الجوز', category: 'exfoliant', percentage: 5, description: 'Effective (requires fine milling)', descriptionAr: 'فعال (يحتاج طحن دقيق)' },
-  { id: 'apricot-seed', name: 'Apricot Seed Powder', nameAr: 'مسحوق بذور المشمش', category: 'exfoliant', percentage: 5, description: 'Natural exfoliant (smooth particles)', descriptionAr: 'مقشر طبيعي (حبيبات ناعمة)' },
-  { id: 'other-exfoliant', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'exfoliant', percentage: 5, description: 'Custom exfoliating ingredient', descriptionAr: 'مكون تقشير مخصص', isCustom: true },
+  // Natural Exfoliating Beads - Scrub specific
+  { id: 'jojoba-beads', name: 'Jojoba Beads', nameAr: 'حبيبات الجوجوبا', category: 'exfoliant', percentage: 5, description: 'Biodegradable, gentle, round beads', descriptionAr: 'قابلة للتحلل، لطيفة، حبيبات مستديرة', productTypes: ['scrub', 'soap'] },
+  { id: 'rice-powder', name: 'Rice Powder', nameAr: 'مسحوق الأرز', category: 'exfoliant', percentage: 4, description: 'Gentle for sensitive skin', descriptionAr: 'لطيف للبشرة الحساسة', productTypes: ['scrub', 'soap'] },
+  { id: 'oatmeal-powder', name: 'Colloidal Oatmeal', nameAr: 'مسحوق الشوفان', category: 'exfoliant', percentage: 5, description: 'Soothing & exfoliating', descriptionAr: 'مهدئ ومقشر', productTypes: ['scrub', 'soap'] },
+  { id: 'sugar-scrub', name: 'Sugar Crystals', nameAr: 'بلورات السكر', category: 'exfoliant', percentage: 10, description: 'Natural, dissolves easily', descriptionAr: 'طبيعي، يذوب بسهولة', productTypes: ['scrub'] },
+  { id: 'salt-scrub', name: 'Sea Salt Crystals', nameAr: 'بلورات ملح البحر', category: 'exfoliant', percentage: 10, description: 'Mineral-rich exfoliation', descriptionAr: 'تقشير غني بالمعادن', productTypes: ['scrub'] },
+  { id: 'coffee-grounds', name: 'Coffee Grounds', nameAr: 'مسحوق القهوة', category: 'exfoliant', percentage: 6, description: 'Energizing, antioxidant', descriptionAr: 'منشط، مضاد أكسدة', productTypes: ['scrub'] },
+  { id: 'other-exfoliant', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'exfoliant', percentage: 5, description: 'Custom exfoliating ingredient', descriptionAr: 'مكون تقشير مخصص', isCustom: true, productTypes: ['scrub', 'soap'] },
   
-  // Charcoal & Natural Clays (Detoxifying & Purifying)
-  { id: 'activated-charcoal', name: 'Activated Charcoal', nameAr: 'فحم نشط', category: 'clay', percentage: 3, description: 'Deep pore cleansing, detoxifying', descriptionAr: 'تنظيف عميق، إزالة السموم' },
-  { id: 'bamboo-charcoal', name: 'Bamboo Charcoal', nameAr: 'فحم الخيزران', category: 'clay', percentage: 3, description: 'Natural purifier, oil control', descriptionAr: 'منقي طبيعي، تحكم بالزيوت' },
-  { id: 'bentonite-clay', name: 'Bentonite Clay', nameAr: 'طين البنتونيت', category: 'clay', percentage: 5, description: 'Oil absorption, deep cleansing', descriptionAr: 'امتصاص الزيوت، تنظيف عميق' },
-  { id: 'kaolin-clay', name: 'Kaolin Clay (White)', nameAr: 'طين الكاولين (أبيض)', category: 'clay', percentage: 5, description: 'Gentle for sensitive skin', descriptionAr: 'لطيف للبشرة الحساسة' },
-  { id: 'french-green-clay', name: 'French Green Clay', nameAr: 'طين أخضر فرنسي', category: 'clay', percentage: 4, description: 'Deep cleansing, mineral-rich', descriptionAr: 'تنظيف عميق، غني بالمعادن' },
-  { id: 'dead-sea-mud', name: 'Dead Sea Mud', nameAr: 'طين البحر الميت', category: 'clay', percentage: 6, description: 'Mineral-rich, therapeutic', descriptionAr: 'غني بالمعادن، علاجي' },
-  { id: 'rhassoul-clay', name: 'Rhassoul Clay (Moroccan)', nameAr: 'طين الغسول (مغربي)', category: 'clay', percentage: 5, description: 'Traditional, nourishing', descriptionAr: 'تقليدي، مغذي' },
-  { id: 'red-clay', name: 'Red Clay', nameAr: 'طين أحمر', category: 'clay', percentage: 4, description: 'Improves circulation, revitalizing', descriptionAr: 'يحسن الدورة الدموية، منشط' },
-  { id: 'other-clay', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'clay', percentage: 4, description: 'Custom clay ingredient', descriptionAr: 'مكون طين مخصص', isCustom: true },
+  // Charcoal & Natural Clays
+  { id: 'activated-charcoal', name: 'Activated Charcoal', nameAr: 'فحم نشط', category: 'clay', percentage: 3, description: 'Deep pore cleansing, detoxifying', descriptionAr: 'تنظيف عميق، إزالة السموم', productTypes: ['soap', 'scrub', 'shampoo'] },
+  { id: 'bentonite-clay', name: 'Bentonite Clay', nameAr: 'طين البنتونيت', category: 'clay', percentage: 5, description: 'Oil absorption, deep cleansing', descriptionAr: 'امتصاص الزيوت، تنظيف عميق', productTypes: ['soap', 'scrub', 'shampoo'] },
+  { id: 'kaolin-clay', name: 'Kaolin Clay (White)', nameAr: 'طين الكاولين (أبيض)', category: 'clay', percentage: 5, description: 'Gentle for sensitive skin', descriptionAr: 'لطيف للبشرة الحساسة', productTypes: ['soap', 'scrub'] },
+  { id: 'dead-sea-mud', name: 'Dead Sea Mud', nameAr: 'طين البحر الميت', category: 'clay', percentage: 6, description: 'Mineral-rich, therapeutic', descriptionAr: 'غني بالمعادن، علاجي', productTypes: ['soap', 'scrub'] },
+  { id: 'other-clay', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'clay', percentage: 4, description: 'Custom clay ingredient', descriptionAr: 'مكون طين مخصص', isCustom: true, productTypes: ['soap', 'scrub', 'shampoo'] },
+  
+  // Surfactants - For cleaning products (detergent, shampoo, shower gel)
+  { id: 'sls-alternative', name: 'Sodium Coco Sulfate', nameAr: 'كبريتات جوز الهند الصوديوم', category: 'surfactant', percentage: 15, description: 'Gentle foaming agent', descriptionAr: 'عامل رغوة لطيف', productTypes: ['shampoo', 'shower-gel', 'detergent'] },
+  { id: 'cocamidopropyl', name: 'Cocamidopropyl Betaine', nameAr: 'كوكاميدوبروبيل بيتين', category: 'surfactant', percentage: 10, description: 'Mild surfactant', descriptionAr: 'منظف لطيف', productTypes: ['shampoo', 'shower-gel', 'detergent'] },
+  { id: 'decyl-glucoside', name: 'Decyl Glucoside', nameAr: 'ديسيل جلوكوسيد', category: 'surfactant', percentage: 12, description: 'Plant-derived cleanser', descriptionAr: 'منظف نباتي المصدر', productTypes: ['shampoo', 'shower-gel', 'detergent'] },
+  { id: 'sodium-lauryl', name: 'Sodium Lauryl Sulfoacetate', nameAr: 'لوريل سلفوأسيتات الصوديوم', category: 'surfactant', percentage: 15, description: 'Eco-friendly surfactant', descriptionAr: 'منظف صديق للبيئة', productTypes: ['detergent'] },
+  { id: 'enzymes', name: 'Cleaning Enzymes', nameAr: 'إنزيمات التنظيف', category: 'surfactant', percentage: 5, description: 'Stain removal enzymes', descriptionAr: 'إنزيمات إزالة البقع', productTypes: ['detergent'] },
+  { id: 'citric-acid', name: 'Citric Acid', nameAr: 'حمض الستريك', category: 'surfactant', percentage: 3, description: 'Natural descaler', descriptionAr: 'مزيل طبيعي للكلس', productTypes: ['detergent'] },
+  { id: 'other-surfactant', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'surfactant', percentage: 10, description: 'Custom surfactant', descriptionAr: 'منظف مخصص', isCustom: true, productTypes: ['shampoo', 'shower-gel', 'detergent'] },
 ];
 
 const FRAGRANCES: Fragrance[] = [
@@ -134,13 +169,12 @@ const FRAGRANCES: Fragrance[] = [
   { id: 'sandalwood', name: 'Indian Sandalwood', nameAr: 'خشب الصندل الهندي', notes: 'Woody, warm', notesAr: 'خشبي، دافئ', intensity: 4, origin: 'India', originAr: 'الهند' },
   { id: 'vanilla', name: 'Madagascar Vanilla', nameAr: 'الفانيليا المدغشقرية', notes: 'Sweet, comforting', notesAr: 'حلو، مريح', intensity: 3, origin: 'Madagascar', originAr: 'مدغشقر' },
   { id: 'citrus', name: 'Italian Citrus', nameAr: 'الحمضيات الإيطالية', notes: 'Fresh, energizing', notesAr: 'منعش، منشط', intensity: 4, origin: 'Italy', originAr: 'إيطاليا' },
-  { id: 'bergamot', name: 'Calabrian Bergamot', nameAr: 'البرغموت الكالابري', notes: 'Citrus, sophisticated', notesAr: 'حمضي، راقي', intensity: 3, origin: 'Italy', originAr: 'إيطاليا' },
+  { id: 'bergamot', name: 'Calabrian Bergamot', nameAr: 'البرغموت الكالابري', notes: 'Citrus, floral', notesAr: 'حمضي، زهري', intensity: 3, origin: 'Italy', originAr: 'إيطاليا' },
   { id: 'patchouli', name: 'Indonesian Patchouli', nameAr: 'الباتشولي الإندونيسي', notes: 'Earthy, musky', notesAr: 'ترابي، مسكي', intensity: 4, origin: 'Indonesia', originAr: 'إندونيسيا' },
-  { id: 'ylang-ylang', name: 'Philippine Ylang-Ylang', nameAr: 'يلانج يلانج الفلبيني', notes: 'Floral, sweet', notesAr: 'زهري، حلو', intensity: 4, origin: 'Philippines', originAr: 'الفلبين' },
   { id: 'tea-tree', name: 'Australian Tea Tree', nameAr: 'شجرة الشاي الأسترالية', notes: 'Medicinal, fresh', notesAr: 'طبي، منعش', intensity: 3, origin: 'Australia', originAr: 'أستراليا' },
   { id: 'eucalyptus', name: 'Australian Eucalyptus', nameAr: 'الأوكالبتوس الأسترالي', notes: 'Cooling, clean', notesAr: 'منعش، نظيف', intensity: 3, origin: 'Australia', originAr: 'أستراليا' },
   { id: 'mint', name: 'Moroccan Mint', nameAr: 'النعناع المغربي', notes: 'Cool, refreshing', notesAr: 'بارد، منعش', intensity: 4, origin: 'Morocco', originAr: 'المغرب' },
-  { id: 'neroli', name: 'Tunisian Neroli', nameAr: 'النيرولي التونسي', notes: 'Citrus, floral', notesAr: 'حمضي، زهري', intensity: 3, origin: 'Tunisia', originAr: 'تونس' },
+  { id: 'lemon', name: 'Fresh Lemon', nameAr: 'ليمون منعش', notes: 'Clean, fresh', notesAr: 'نظيف، منعش', intensity: 4, origin: 'Mediterranean', originAr: 'البحر المتوسط' },
   { id: 'unscented', name: 'Unscented', nameAr: 'بدون عطر', notes: 'Pure & natural', notesAr: 'نقي وطبيعي', intensity: 0, origin: 'N/A', originAr: 'غير متاح' },
   { id: 'other-fragrance', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', notes: 'Custom fragrance', notesAr: 'عطر مخصص', intensity: 3, origin: 'Custom', originAr: 'مخصص', isCustom: true },
 ];
@@ -156,7 +190,228 @@ const SPECIFICATIONS: Specification[] = [
   { id: 'vegan', name: 'Vegan', nameAr: 'نباتي', description: 'No animal-derived ingredients', descriptionAr: 'خالي من المكونات الحيوانية' },
   { id: 'cruelty-free', name: 'Cruelty-Free', nameAr: 'غير مختبر على الحيوانات', description: 'Not tested on animals', descriptionAr: 'غير مختبر على الحيوانات' },
   { id: 'organic', name: 'Organic Certified', nameAr: 'عضوي معتمد', description: 'Certified organic ingredients', descriptionAr: 'مكونات عضوية معتمدة' },
+  { id: 'biodegradable', name: 'Biodegradable', nameAr: 'قابل للتحلل', description: 'Environmentally safe formula', descriptionAr: 'تركيبة آمنة بيئياً' },
   { id: 'other-spec', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', description: 'Custom specification', descriptionAr: 'مواصفة مخصصة', isCustom: true },
+];
+
+// Ready-made formula templates for each product type
+const READY_MADE_FORMULAS: ReadyMadeFormula[] = [
+  // Soap Templates
+  {
+    id: 'moisturizing-soap',
+    name: 'Moisturizing Soap',
+    nameAr: 'صابون مرطب',
+    productType: 'soap',
+    description: 'Rich, creamy soap with deep moisturizing properties',
+    descriptionAr: 'صابون غني وكريمي مع خصائص ترطيب عميقة',
+    ingredients: [
+      { id: 'shea-butter', percentage: 25 },
+      { id: 'coconut-oil', percentage: 20 },
+      { id: 'olive-oil', percentage: 15 },
+      { id: 'glycerin', percentage: 10 },
+      { id: 'vitamin-e', percentage: 5 },
+    ],
+    fragrance: 'rose',
+    specifications: ['paraben-free', 'sulfate-free'],
+  },
+  {
+    id: 'acne-soap',
+    name: 'Anti-Acne Soap',
+    nameAr: 'صابون مضاد لحب الشباب',
+    productType: 'soap',
+    description: 'Therapeutic soap for acne-prone skin',
+    descriptionAr: 'صابون علاجي للبشرة المعرضة لحب الشباب',
+    ingredients: [
+      { id: 'coconut-oil', percentage: 15 },
+      { id: 'salicylic-acid', percentage: 2 },
+      { id: 'green-tea', percentage: 10 },
+      { id: 'activated-charcoal', percentage: 3 },
+      { id: 'aloe-vera', percentage: 8 },
+    ],
+    fragrance: 'tea-tree',
+    specifications: ['dermatologist-tested', 'paraben-free'],
+  },
+  
+  // Lotion Templates
+  {
+    id: 'daily-lotion',
+    name: 'Daily Moisturizing Lotion',
+    nameAr: 'لوشن ترطيب يومي',
+    productType: 'lotion',
+    description: 'Lightweight daily moisturizer for all skin types',
+    descriptionAr: 'مرطب يومي خفيف لجميع أنواع البشرة',
+    ingredients: [
+      { id: 'jojoba-oil', percentage: 20 },
+      { id: 'shea-butter', percentage: 15 },
+      { id: 'hyaluronic-acid', percentage: 5 },
+      { id: 'vitamin-e', percentage: 5 },
+      { id: 'aloe-vera', percentage: 10 },
+    ],
+    fragrance: 'lavender',
+    specifications: ['hypoallergenic', 'paraben-free'],
+  },
+  {
+    id: 'anti-aging-lotion',
+    name: 'Anti-Aging Lotion',
+    nameAr: 'لوشن مضاد للشيخوخة',
+    productType: 'lotion',
+    description: 'Premium anti-aging formula with collagen',
+    descriptionAr: 'تركيبة فاخرة مضادة للشيخوخة مع الكولاجين',
+    ingredients: [
+      { id: 'argan-oil', percentage: 15 },
+      { id: 'collagen', percentage: 7 },
+      { id: 'vitamin-c', percentage: 5 },
+      { id: 'hyaluronic-acid', percentage: 5 },
+      { id: 'ceramides', percentage: 5 },
+    ],
+    fragrance: 'rose',
+    specifications: ['dermatologist-tested', 'cruelty-free'],
+  },
+  
+  // Shower Gel Templates
+  {
+    id: 'refreshing-shower',
+    name: 'Refreshing Shower Gel',
+    nameAr: 'جل استحمام منعش',
+    productType: 'shower-gel',
+    description: 'Energizing shower gel with natural extracts',
+    descriptionAr: 'جل استحمام منشط مع مستخلصات طبيعية',
+    ingredients: [
+      { id: 'cocamidopropyl', percentage: 15 },
+      { id: 'glycerin', percentage: 10 },
+      { id: 'aloe-vera', percentage: 8 },
+      { id: 'green-tea', percentage: 5 },
+      { id: 'vitamin-e', percentage: 3 },
+    ],
+    fragrance: 'citrus',
+    specifications: ['sulfate-free', 'paraben-free'],
+  },
+  
+  // Scrub Templates
+  {
+    id: 'coffee-scrub',
+    name: 'Energizing Coffee Scrub',
+    nameAr: 'مقشر القهوة المنشط',
+    productType: 'scrub',
+    description: 'Invigorating body scrub with coffee grounds',
+    descriptionAr: 'مقشر جسم منشط مع مسحوق القهوة',
+    ingredients: [
+      { id: 'coffee-grounds', percentage: 15 },
+      { id: 'coconut-oil', percentage: 20 },
+      { id: 'sugar-scrub', percentage: 10 },
+      { id: 'vitamin-e', percentage: 3 },
+      { id: 'olive-oil', percentage: 10 },
+    ],
+    fragrance: 'vanilla',
+    specifications: ['vegan', 'cruelty-free'],
+  },
+  {
+    id: 'dead-sea-scrub',
+    name: 'Dead Sea Salt Scrub',
+    nameAr: 'مقشر ملح البحر الميت',
+    productType: 'scrub',
+    description: 'Mineral-rich therapeutic scrub',
+    descriptionAr: 'مقشر علاجي غني بالمعادن',
+    ingredients: [
+      { id: 'salt-scrub', percentage: 20 },
+      { id: 'dead-sea-mud', percentage: 10 },
+      { id: 'jojoba-oil', percentage: 15 },
+      { id: 'shea-butter', percentage: 10 },
+      { id: 'magnesium', percentage: 3 },
+    ],
+    fragrance: 'eucalyptus',
+    specifications: ['organic', 'paraben-free'],
+  },
+  
+  // Shampoo Templates
+  {
+    id: 'strengthening-shampoo',
+    name: 'Hair Strengthening Shampoo',
+    nameAr: 'شامبو تقوية الشعر',
+    productType: 'shampoo',
+    description: 'Keratin-enriched formula for stronger hair',
+    descriptionAr: 'تركيبة غنية بالكيراتين لشعر أقوى',
+    ingredients: [
+      { id: 'sls-alternative', percentage: 15 },
+      { id: 'keratin', percentage: 8 },
+      { id: 'biotin', percentage: 3 },
+      { id: 'argan-oil', percentage: 10 },
+      { id: 'vitamin-b5', percentage: 5 },
+    ],
+    fragrance: 'rosemary',
+    specifications: ['sulfate-free', 'paraben-free'],
+  },
+  {
+    id: 'dandruff-shampoo',
+    name: 'Anti-Dandruff Shampoo',
+    nameAr: 'شامبو مضاد للقشرة',
+    productType: 'shampoo',
+    description: 'Therapeutic shampoo for dandruff control',
+    descriptionAr: 'شامبو علاجي للتحكم في القشرة',
+    ingredients: [
+      { id: 'sls-alternative', percentage: 12 },
+      { id: 'salicylic-acid', percentage: 2 },
+      { id: 'selenium', percentage: 2 },
+      { id: 'aloe-vera', percentage: 8 },
+      { id: 'green-tea', percentage: 5 },
+    ],
+    fragrance: 'tea-tree',
+    specifications: ['dermatologist-tested', 'paraben-free'],
+  },
+  
+  // Conditioner Templates
+  {
+    id: 'deep-conditioner',
+    name: 'Deep Conditioning Treatment',
+    nameAr: 'علاج ترطيب عميق',
+    productType: 'conditioner',
+    description: 'Intensive moisture for dry, damaged hair',
+    descriptionAr: 'ترطيب مكثف للشعر الجاف والتالف',
+    ingredients: [
+      { id: 'argan-oil', percentage: 15 },
+      { id: 'coconut-oil', percentage: 15 },
+      { id: 'keratin', percentage: 8 },
+      { id: 'vitamin-e', percentage: 5 },
+      { id: 'glycerin', percentage: 8 },
+    ],
+    fragrance: 'jasmine',
+    specifications: ['silicone-free', 'paraben-free'],
+  },
+  
+  // Detergent Templates
+  {
+    id: 'eco-detergent',
+    name: 'Eco-Friendly Detergent',
+    nameAr: 'منظف صديق للبيئة',
+    productType: 'detergent',
+    description: 'Plant-based cleaning formula',
+    descriptionAr: 'تركيبة تنظيف نباتية المصدر',
+    ingredients: [
+      { id: 'sodium-lauryl', percentage: 20 },
+      { id: 'decyl-glucoside', percentage: 15 },
+      { id: 'enzymes', percentage: 5 },
+      { id: 'citric-acid', percentage: 3 },
+      { id: 'glycerin', percentage: 5 },
+    ],
+    fragrance: 'lemon',
+    specifications: ['biodegradable', 'phosphate-free', 'vegan'],
+  },
+  {
+    id: 'sensitive-detergent',
+    name: 'Sensitive Skin Detergent',
+    nameAr: 'منظف للبشرة الحساسة',
+    productType: 'detergent',
+    description: 'Gentle formula for sensitive skin',
+    descriptionAr: 'تركيبة لطيفة للبشرة الحساسة',
+    ingredients: [
+      { id: 'decyl-glucoside', percentage: 20 },
+      { id: 'cocamidopropyl', percentage: 10 },
+      { id: 'glycerin', percentage: 8 },
+      { id: 'aloe-vera', percentage: 5 },
+    ],
+    fragrance: 'unscented',
+    specifications: ['hypoallergenic', 'baby-safe', 'biodegradable'],
+  },
 ];
 
 export default function FormulationBuilder() {
@@ -181,6 +436,24 @@ export default function FormulationBuilder() {
     document.documentElement.dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
+
+  // Filter ingredients based on selected product type
+  const filteredIngredients = useMemo(
+    () => INGREDIENTS.filter((ing) => ing.productTypes.includes(productType)),
+    [productType]
+  );
+
+  // Get available categories for the selected product type
+  const availableCategories = useMemo(() => {
+    const categories = new Set(filteredIngredients.map(ing => ing.category));
+    return Array.from(categories);
+  }, [filteredIngredients]);
+
+  // Get ready-made formulas for the selected product type
+  const availableFormulas = useMemo(
+    () => READY_MADE_FORMULAS.filter((f) => f.productType === productType),
+    [productType]
+  );
 
   const selectedIngredientsData = useMemo(
     () => INGREDIENTS.filter((ing) => selectedIngredients.has(ing.id)),
@@ -232,6 +505,52 @@ export default function FormulationBuilder() {
     setCustomIngredients({ ...customIngredients, [id]: value });
   };
 
+  // Apply ready-made formula
+  const applyReadyMadeFormula = (formula: ReadyMadeFormula) => {
+    // Clear current selections
+    const newSelected = new Set<string>();
+    const newIntensities: Record<string, number> = {};
+    
+    // Apply formula ingredients
+    formula.ingredients.forEach(ing => {
+      newSelected.add(ing.id);
+      newIntensities[ing.id] = ing.percentage;
+    });
+    
+    setSelectedIngredients(newSelected);
+    setIntensities(newIntensities);
+    setSelectedFragrance(formula.fragrance);
+    setSelectedSpecs(new Set(formula.specifications));
+    setFormulaName(i18n.language === 'ar' ? formula.nameAr : formula.name);
+    
+    toast.success(
+      i18n.language === 'ar' 
+        ? `تم تطبيق تركيبة "${formula.nameAr}" - يمكنك تعديلها حسب رغبتك!`
+        : `Applied "${formula.name}" formula - customize it as you like!`
+    );
+  };
+
+  // Reset when product type changes
+  const handleProductTypeChange = (newType: string) => {
+    setProductType(newType);
+    // Clear selections that are not compatible with new product type
+    const compatibleIngredients = INGREDIENTS.filter(ing => ing.productTypes.includes(newType));
+    const compatibleIds = new Set(compatibleIngredients.map(ing => ing.id));
+    
+    const newSelected = new Set<string>();
+    const newIntensities: Record<string, number> = {};
+    
+    selectedIngredients.forEach(id => {
+      if (compatibleIds.has(id)) {
+        newSelected.add(id);
+        newIntensities[id] = intensities[id];
+      }
+    });
+    
+    setSelectedIngredients(newSelected);
+    setIntensities(newIntensities);
+  };
+
   const handleSave = () => {
     toast.success(
       i18n.language === 'ar' 
@@ -243,6 +562,7 @@ export default function FormulationBuilder() {
   const handleExport = () => {
     const formula = {
       name: formulaName,
+      productType,
       ingredients: selectedIngredientsData.map(ing => ({
         name: i18n.language === 'ar' ? ing.nameAr : ing.name,
         percentage: intensities[ing.id] || ing.percentage,
@@ -275,6 +595,21 @@ export default function FormulationBuilder() {
 
   const omaniFragrances = FRAGRANCES.filter(f => f.isOmani);
   const internationalFragrances = FRAGRANCES.filter(f => !f.isOmani);
+
+  // Get category display info
+  const getCategoryInfo = (category: string) => {
+    const categoryMap: Record<string, { name: string; nameAr: string }> = {
+      base: { name: 'Base', nameAr: 'قاعدة' },
+      active: { name: 'Active', nameAr: 'نشط' },
+      vitamin: { name: 'Vitamins', nameAr: 'فيتامينات' },
+      mineral: { name: 'Minerals', nameAr: 'معادن' },
+      pharmaceutical: { name: 'Pharma', nameAr: 'صيدلاني' },
+      exfoliant: { name: 'Exfoliant', nameAr: 'مقشر' },
+      clay: { name: 'Clay', nameAr: 'طين' },
+      surfactant: { name: 'Surfactant', nameAr: 'منظف' },
+    };
+    return categoryMap[category] || { name: category, nameAr: category };
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -330,40 +665,92 @@ export default function FormulationBuilder() {
               />
             </Card>
 
-            {/* Product Type Selector */}
+            {/* Product Type Selector with Images */}
             <Card className="p-6 shadow-luxury border-0">
               <Label className="text-lg font-semibold mb-3 block">
                 {i18n.language === 'ar' ? 'نوع المنتج' : 'Product Type'}
               </Label>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  { id: 'soap', name: i18n.language === 'ar' ? 'صابون' : 'Soap' },
-                  { id: 'lotion', name: i18n.language === 'ar' ? 'لوشن' : 'Lotion' },
-                  { id: 'shower-gel', name: i18n.language === 'ar' ? 'جل استحمام' : 'Shower Gel' },
-                  { id: 'scrub', name: i18n.language === 'ar' ? 'مقشر' : 'Scrub' },
-                  { id: 'shampoo', name: i18n.language === 'ar' ? 'شامبو' : 'Shampoo' },
-                  { id: 'conditioner', name: i18n.language === 'ar' ? 'بلسم' : 'Conditioner' },
-                  { id: 'detergent', name: i18n.language === 'ar' ? 'منظف' : 'Detergent' },
-                ].map((type) => (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {PRODUCT_TYPES.map((type) => (
                   <button
                     key={type.id}
-                    onClick={() => setProductType(type.id)}
-                    className={`p-4 rounded-lg border-2 transition-all duration-300 text-center font-semibold ${
+                    onClick={() => handleProductTypeChange(type.id)}
+                    className={`p-4 rounded-lg border-2 transition-all duration-300 text-center ${
                       productType === type.id
-                        ? 'border-primary bg-primary/10 text-primary'
-                        : 'border-border hover:border-primary/50 bg-card text-foreground'
+                        ? 'border-primary bg-primary/10'
+                        : 'border-border hover:border-primary/50 bg-card'
                     }`}
                   >
-                    {type.name}
+                    <div className="w-16 h-16 mx-auto mb-3 rounded-lg bg-muted flex items-center justify-center overflow-hidden">
+                      <img 
+                        src={type.image} 
+                        alt={type.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.style.display = 'none';
+                          target.parentElement!.innerHTML = '<div class="w-full h-full flex items-center justify-center"><svg class="w-8 h-8 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg></div>';
+                        }}
+                      />
+                    </div>
+                    <p className={`font-semibold text-sm ${productType === type.id ? 'text-primary' : 'text-foreground'}`}>
+                      {i18n.language === 'ar' ? type.nameAr : type.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {i18n.language === 'ar' ? type.descriptionAr : type.description}
+                    </p>
                   </button>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mt-3">
+              <p className="text-sm text-muted-foreground mt-4">
                 {i18n.language === 'ar'
-                  ? 'ستظهر المكونات المناسبة لنوع المنتج المختار'
-                  : 'Ingredients will be filtered based on selected product type'}
+                  ? '✓ يتم عرض المكونات المناسبة لنوع المنتج المختار فقط'
+                  : '✓ Only ingredients suitable for the selected product type are shown'}
               </p>
             </Card>
+
+            {/* Ready-Made Formula Templates */}
+            {availableFormulas.length > 0 && (
+              <Card className="p-6 shadow-luxury border-0">
+                <div className="flex items-center gap-3 mb-4">
+                  <Wand2 className="w-6 h-6 text-primary" />
+                  <h2 className="font-display text-xl text-foreground">
+                    {i18n.language === 'ar' ? 'تركيبات جاهزة' : 'Ready-Made Formulas'}
+                  </h2>
+                </div>
+                <p className="text-sm text-muted-foreground mb-4">
+                  {i18n.language === 'ar'
+                    ? 'اختر تركيبة جاهزة كنقطة بداية ثم عدّلها حسب رغبتك'
+                    : 'Choose a ready-made formula as a starting point, then customize it as you like'}
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {availableFormulas.map((formula) => (
+                    <button
+                      key={formula.id}
+                      onClick={() => applyReadyMadeFormula(formula)}
+                      className="p-4 rounded-lg border-2 border-border hover:border-primary/50 bg-card text-left transition-all hover:shadow-md"
+                    >
+                      <h3 className="font-semibold text-foreground mb-1">
+                        {i18n.language === 'ar' ? formula.nameAr : formula.name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-2">
+                        {i18n.language === 'ar' ? formula.descriptionAr : formula.description}
+                      </p>
+                      <div className="flex flex-wrap gap-1">
+                        {formula.specifications.slice(0, 2).map(specId => {
+                          const spec = SPECIFICATIONS.find(s => s.id === specId);
+                          return (
+                            <Badge key={specId} variant="secondary" className="text-xs">
+                              {i18n.language === 'ar' ? spec?.nameAr : spec?.name}
+                            </Badge>
+                          );
+                        })}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </Card>
+            )}
 
             {/* Ingredients Section */}
             <Card className="p-6 shadow-luxury border-0">
@@ -372,30 +759,23 @@ export default function FormulationBuilder() {
                 <h2 className="font-display text-2xl text-foreground">
                   {i18n.language === 'ar' ? 'المكونات' : 'Ingredients'}
                 </h2>
+                <Badge variant="outline" className="ml-auto">
+                  {filteredIngredients.length} {i18n.language === 'ar' ? 'مكون متاح' : 'available'}
+                </Badge>
               </div>
 
-              <Tabs defaultValue="base" className="w-full">
-                <TabsList className="grid w-full grid-cols-5 mb-6">
-                  <TabsTrigger value="base">
-                    {i18n.language === 'ar' ? 'قاعدة' : 'Base'}
-                  </TabsTrigger>
-                  <TabsTrigger value="active">
-                    {i18n.language === 'ar' ? 'نشط' : 'Active'}
-                  </TabsTrigger>
-                  <TabsTrigger value="vitamin">
-                    {i18n.language === 'ar' ? 'فيتامينات' : 'Vitamins'}
-                  </TabsTrigger>
-                  <TabsTrigger value="mineral">
-                    {i18n.language === 'ar' ? 'معادن' : 'Minerals'}
-                  </TabsTrigger>
-                  <TabsTrigger value="pharmaceutical">
-                    {i18n.language === 'ar' ? 'صيدلاني' : 'Pharma'}
-                  </TabsTrigger>
+              <Tabs defaultValue={availableCategories[0]} className="w-full">
+                <TabsList className="flex flex-wrap gap-1 mb-6 h-auto">
+                  {availableCategories.map((category) => (
+                    <TabsTrigger key={category} value={category} className="text-xs md:text-sm">
+                      {i18n.language === 'ar' ? getCategoryInfo(category).nameAr : getCategoryInfo(category).name}
+                    </TabsTrigger>
+                  ))}
                 </TabsList>
 
-                {['base', 'active', 'vitamin', 'mineral', 'pharmaceutical'].map((category) => (
+                {availableCategories.map((category) => (
                   <TabsContent key={category} value={category} className="space-y-4">
-                    {INGREDIENTS.filter((ing) => ing.category === category).map((ingredient) => (
+                    {filteredIngredients.filter((ing) => ing.category === category).map((ingredient) => (
                       <div key={ingredient.id} className="space-y-3 pb-4 border-b last:border-0">
                         <div className="flex items-center justify-between">
                           <label className="flex items-center gap-3 cursor-pointer flex-1">
@@ -629,6 +1009,10 @@ export default function FormulationBuilder() {
                   <h3 className="font-display text-xl text-center text-foreground mb-2">
                     {formulaName}
                   </h3>
+
+                  <Badge variant="outline" className="mb-2">
+                    {PRODUCT_TYPES.find(t => t.id === productType)?.[i18n.language === 'ar' ? 'nameAr' : 'name']}
+                  </Badge>
 
                   <p className="text-sm text-muted-foreground text-center mb-4">
                     {selectedIngredientsData.length} {i18n.language === 'ar' ? 'مكونات' : 'ingredients'}

@@ -2,11 +2,11 @@ import { useTranslation } from 'react-i18next';
 import { Navigation } from '@/components/Navigation';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Package, Droplet, Sparkles, Wind, Flower2, Waves, Trash2 } from 'lucide-react';
+import { Package } from 'lucide-react';
 import { Link } from 'wouter';
 
 /**
- * Products Page - Gallery of all 7 product categories
+ * Products Page - Gallery of all 7 product categories with images
  */
 
 export default function Products() {
@@ -15,7 +15,7 @@ export default function Products() {
   const products = [
     {
       id: 'therapeutic-soap',
-      icon: <Droplet className="w-12 h-12" />,
+      image: '/images/products/soap.jpg',
       nameEn: 'Therapeutic Soap',
       nameAr: 'صابون علاجي',
       descEn: 'Medicated soaps with pharmaceutical-grade ingredients for various skin conditions',
@@ -28,7 +28,7 @@ export default function Products() {
     },
     {
       id: 'medical-lotion',
-      icon: <Sparkles className="w-12 h-12" />,
+      image: '/images/products/lotion.jpg',
       nameEn: 'Medical Lotion',
       nameAr: 'لوشن طبي',
       descEn: 'Pharmaceutical-grade body and face lotions with active therapeutic ingredients',
@@ -41,7 +41,7 @@ export default function Products() {
     },
     {
       id: 'shower-gel',
-      icon: <Waves className="w-12 h-12" />,
+      image: '/images/products/shower-gel.jpg',
       nameEn: 'Shower Gel',
       nameAr: 'جل استحمام',
       descEn: 'Gentle cleansing gels with natural extracts and pharmaceutical-grade ingredients',
@@ -54,7 +54,7 @@ export default function Products() {
     },
     {
       id: 'scrubs',
-      icon: <Flower2 className="w-12 h-12" />,
+      image: '/images/products/scrub.jpg',
       nameEn: 'Exfoliating Scrubs',
       nameAr: 'مقشرات',
       descEn: 'Natural exfoliating scrubs with biodegradable beads and therapeutic ingredients',
@@ -67,7 +67,7 @@ export default function Products() {
     },
     {
       id: 'shampoo',
-      icon: <Wind className="w-12 h-12" />,
+      image: '/images/products/shampoo.jpg',
       nameEn: 'Shampoo',
       nameAr: 'شامبو',
       descEn: 'Pharmaceutical-grade hair care shampoos for various hair types and conditions',
@@ -80,7 +80,7 @@ export default function Products() {
     },
     {
       id: 'conditioner',
-      icon: <Sparkles className="w-12 h-12" />,
+      image: '/images/products/conditioner.jpg',
       nameEn: 'Conditioner',
       nameAr: 'بلسم',
       descEn: 'Deep conditioning treatments with natural oils and pharmaceutical-grade ingredients',
@@ -93,7 +93,7 @@ export default function Products() {
     },
     {
       id: 'detergent',
-      icon: <Trash2 className="w-12 h-12" />,
+      image: '/images/products/detergent.jpg',
       nameEn: 'Detergent',
       nameAr: 'منظفات',
       descEn: 'Eco-friendly cleaning detergents with pharmaceutical-grade safety standards',
@@ -131,29 +131,40 @@ export default function Products() {
       <section className="container mx-auto px-4 py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {products.map((product) => (
-            <Card key={product.id} className="p-8 shadow-luxury border-0 hover:shadow-luxury-lg transition-shadow">
-              <div className="text-primary mb-6">{product.icon}</div>
-              <h2 className="font-display text-2xl mb-3 text-foreground">
-                {i18n.language === 'ar' ? product.nameAr : product.nameEn}
-              </h2>
-              <p className="text-muted-foreground mb-6">
-                {i18n.language === 'ar' ? product.descAr : product.descEn}
-              </p>
-              <div className="space-y-2 mb-6">
-                {product.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                    <span className="text-sm text-muted-foreground">
-                      {i18n.language === 'ar' ? feature.ar : feature.en}
-                    </span>
-                  </div>
-                ))}
+            <Card key={product.id} className="overflow-hidden shadow-luxury border-0 hover:shadow-luxury-lg transition-shadow">
+              {/* Product Image */}
+              <div className="aspect-square bg-muted overflow-hidden">
+                <img
+                  src={product.image}
+                  alt={i18n.language === 'ar' ? product.nameAr : product.nameEn}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
               </div>
-              <Link href="/b2b/formulation-builder">
-                <Button variant="outline" className="w-full">
-                  {i18n.language === 'ar' ? 'خصص تركيبتك' : 'Customize Formula'}
-                </Button>
-              </Link>
+              
+              {/* Product Info */}
+              <div className="p-6">
+                <h2 className="font-display text-2xl mb-3 text-foreground">
+                  {i18n.language === 'ar' ? product.nameAr : product.nameEn}
+                </h2>
+                <p className="text-muted-foreground mb-4 text-sm">
+                  {i18n.language === 'ar' ? product.descAr : product.descEn}
+                </p>
+                <div className="space-y-2 mb-6">
+                  {product.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+                      <span className="text-sm text-muted-foreground">
+                        {i18n.language === 'ar' ? feature.ar : feature.en}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <Link href="/b2b/formulation-builder">
+                  <Button variant="outline" className="w-full">
+                    {i18n.language === 'ar' ? 'خصص تركيبتك' : 'Customize Formula'}
+                  </Button>
+                </Link>
+              </div>
             </Card>
           ))}
         </div>
