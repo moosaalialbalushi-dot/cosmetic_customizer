@@ -20,7 +20,7 @@ interface Ingredient {
   id: string;
   name: string;
   nameAr: string;
-  category: 'base' | 'active' | 'vitamin' | 'mineral' | 'pharmaceutical';
+  category: 'base' | 'active' | 'vitamin' | 'mineral' | 'pharmaceutical' | 'exfoliant' | 'clay';
   percentage: number;
   description: string;
   descriptionAr: string;
@@ -95,6 +95,28 @@ const INGREDIENTS: Ingredient[] = [
   { id: 'peptides', name: 'Peptides Complex', nameAr: 'مركب الببتيدات', category: 'pharmaceutical', percentage: 5, description: 'Anti-aging', descriptionAr: 'مضاد للشيخوخة' },
   { id: 'collagen', name: 'Hydrolyzed Collagen', nameAr: 'كولاجين محلل', category: 'pharmaceutical', percentage: 7, description: 'Firmness & elasticity', descriptionAr: 'صلابة ومرونة' },
   { id: 'other-pharma', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'pharmaceutical', percentage: 5, description: 'Custom pharmaceutical ingredient', descriptionAr: 'مكون صيدلاني مخصص', isCustom: true },
+  
+  // Natural Exfoliating Beads (Biodegradable & Eco-Friendly)
+  { id: 'jojoba-beads', name: 'Jojoba Beads', nameAr: 'حبيبات الجوجوبا', category: 'exfoliant', percentage: 5, description: 'Biodegradable, gentle, round beads', descriptionAr: 'قابلة للتحلل، لطيفة، حبيبات مستديرة' },
+  { id: 'rice-powder', name: 'Rice Powder', nameAr: 'مسحوق الأرز', category: 'exfoliant', percentage: 4, description: 'Gentle for sensitive skin', descriptionAr: 'لطيف للبشرة الحساسة' },
+  { id: 'oatmeal-powder', name: 'Colloidal Oatmeal', nameAr: 'مسحوق الشوفان', category: 'exfoliant', percentage: 5, description: 'Soothing & exfoliating', descriptionAr: 'مهدئ ومقشر' },
+  { id: 'sugar-scrub', name: 'Sugar Crystals', nameAr: 'بلورات السكر', category: 'exfoliant', percentage: 10, description: 'Natural, dissolves easily', descriptionAr: 'طبيعي، يذوب بسهولة' },
+  { id: 'salt-scrub', name: 'Sea Salt Crystals', nameAr: 'بلورات ملح البحر', category: 'exfoliant', percentage: 10, description: 'Mineral-rich exfoliation', descriptionAr: 'تقشير غني بالمعادن' },
+  { id: 'coffee-grounds', name: 'Coffee Grounds', nameAr: 'مسحوق القهوة', category: 'exfoliant', percentage: 6, description: 'Energizing, antioxidant', descriptionAr: 'منشط، مضاد أكسدة' },
+  { id: 'walnut-shell', name: 'Walnut Shell Powder', nameAr: 'مسحوق قشر الجوز', category: 'exfoliant', percentage: 5, description: 'Effective (requires fine milling)', descriptionAr: 'فعال (يحتاج طحن دقيق)' },
+  { id: 'apricot-seed', name: 'Apricot Seed Powder', nameAr: 'مسحوق بذور المشمش', category: 'exfoliant', percentage: 5, description: 'Natural exfoliant (smooth particles)', descriptionAr: 'مقشر طبيعي (حبيبات ناعمة)' },
+  { id: 'other-exfoliant', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'exfoliant', percentage: 5, description: 'Custom exfoliating ingredient', descriptionAr: 'مكون تقشير مخصص', isCustom: true },
+  
+  // Charcoal & Natural Clays (Detoxifying & Purifying)
+  { id: 'activated-charcoal', name: 'Activated Charcoal', nameAr: 'فحم نشط', category: 'clay', percentage: 3, description: 'Deep pore cleansing, detoxifying', descriptionAr: 'تنظيف عميق، إزالة السموم' },
+  { id: 'bamboo-charcoal', name: 'Bamboo Charcoal', nameAr: 'فحم الخيزران', category: 'clay', percentage: 3, description: 'Natural purifier, oil control', descriptionAr: 'منقي طبيعي، تحكم بالزيوت' },
+  { id: 'bentonite-clay', name: 'Bentonite Clay', nameAr: 'طين البنتونيت', category: 'clay', percentage: 5, description: 'Oil absorption, deep cleansing', descriptionAr: 'امتصاص الزيوت، تنظيف عميق' },
+  { id: 'kaolin-clay', name: 'Kaolin Clay (White)', nameAr: 'طين الكاولين (أبيض)', category: 'clay', percentage: 5, description: 'Gentle for sensitive skin', descriptionAr: 'لطيف للبشرة الحساسة' },
+  { id: 'french-green-clay', name: 'French Green Clay', nameAr: 'طين أخضر فرنسي', category: 'clay', percentage: 4, description: 'Deep cleansing, mineral-rich', descriptionAr: 'تنظيف عميق، غني بالمعادن' },
+  { id: 'dead-sea-mud', name: 'Dead Sea Mud', nameAr: 'طين البحر الميت', category: 'clay', percentage: 6, description: 'Mineral-rich, therapeutic', descriptionAr: 'غني بالمعادن، علاجي' },
+  { id: 'rhassoul-clay', name: 'Rhassoul Clay (Moroccan)', nameAr: 'طين الغسول (مغربي)', category: 'clay', percentage: 5, description: 'Traditional, nourishing', descriptionAr: 'تقليدي، مغذي' },
+  { id: 'red-clay', name: 'Red Clay', nameAr: 'طين أحمر', category: 'clay', percentage: 4, description: 'Improves circulation, revitalizing', descriptionAr: 'يحسن الدورة الدموية، منشط' },
+  { id: 'other-clay', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'clay', percentage: 4, description: 'Custom clay ingredient', descriptionAr: 'مكون طين مخصص', isCustom: true },
 ];
 
 const FRAGRANCES: Fragrance[] = [
@@ -152,6 +174,7 @@ export default function FormulationBuilder() {
     'vitamin-e': 8,
   });
   const [customIngredients, setCustomIngredients] = useState<Record<string, string>>({});
+  const [productType, setProductType] = useState<string>('soap');
 
   // Set document direction based on language
   useEffect(() => {
@@ -305,6 +328,41 @@ export default function FormulationBuilder() {
                 placeholder={i18n.language === 'ar' ? 'أدخل اسم التركيبة' : 'Enter formula name'}
                 className="text-lg"
               />
+            </Card>
+
+            {/* Product Type Selector */}
+            <Card className="p-6 shadow-luxury border-0">
+              <Label className="text-lg font-semibold mb-3 block">
+                {i18n.language === 'ar' ? 'نوع المنتج' : 'Product Type'}
+              </Label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {[
+                  { id: 'soap', name: i18n.language === 'ar' ? 'صابون' : 'Soap' },
+                  { id: 'lotion', name: i18n.language === 'ar' ? 'لوشن' : 'Lotion' },
+                  { id: 'shower-gel', name: i18n.language === 'ar' ? 'جل استحمام' : 'Shower Gel' },
+                  { id: 'scrub', name: i18n.language === 'ar' ? 'مقشر' : 'Scrub' },
+                  { id: 'shampoo', name: i18n.language === 'ar' ? 'شامبو' : 'Shampoo' },
+                  { id: 'conditioner', name: i18n.language === 'ar' ? 'بلسم' : 'Conditioner' },
+                  { id: 'detergent', name: i18n.language === 'ar' ? 'منظف' : 'Detergent' },
+                ].map((type) => (
+                  <button
+                    key={type.id}
+                    onClick={() => setProductType(type.id)}
+                    className={`p-4 rounded-lg border-2 transition-all duration-300 text-center font-semibold ${
+                      productType === type.id
+                        ? 'border-primary bg-primary/10 text-primary'
+                        : 'border-border hover:border-primary/50 bg-card text-foreground'
+                    }`}
+                  >
+                    {type.name}
+                  </button>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground mt-3">
+                {i18n.language === 'ar'
+                  ? 'ستظهر المكونات المناسبة لنوع المنتج المختار'
+                  : 'Ingredients will be filtered based on selected product type'}
+              </p>
             </Card>
 
             {/* Ingredients Section */}

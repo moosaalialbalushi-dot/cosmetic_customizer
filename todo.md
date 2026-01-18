@@ -138,3 +138,21 @@
 - [x] Add "Other" custom input option to all ingredient categories in Formulation Builder
 - [x] Add "Other" custom input option to fragrance selection
 - [x] Add "Other" custom input option to specifications
+
+## Product Expansion & Customization
+- [x] Add exfoliating beads category with 7 natural options (jojoba, rice, oatmeal, sugar/salt, coffee, walnut, apricot)
+- [x] Expand product categories to include Shampoo, Conditioner, and Detergent
+- [ ] Add product type selector in Formulation Builder
+- [ ] Implement product-specific ingredient filtering (different ingredients for shampoo vs soap vs detergent)
+- [ ] Add environmental safety note (avoid plastic microbeads)
+- [x] Add charcoal and natural clay ingredients category (activated charcoal, bamboo charcoal, bentonite, kaolin, French green, Dead Sea mud, Rhassoul, red clay)
+- [ ] Add facilities and capabilities section to homepage (R&D lab, production capacity, pharmaceutical machinery, material handling, supply chain, expert team)
+- [ ] Add detailed facilities section to About page
+
+## Website Restructuring
+- [x] Create Services page (/services) with White Label, OEM, and B2C Brand Development details
+- [x] Create Facilities page (/facilities) with R&D lab, production capacity, machinery, material handling, supply chain, expert team
+- [x] Create Products page (/products) with product gallery for all 7 categories
+- [x] Create Contact page (/contact) with contact form and information
+- [x] Simplify homepage to be concise with links to new pages
+- [x] Update Navigation component with new pages

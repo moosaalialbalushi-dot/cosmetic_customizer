@@ -8,6 +8,10 @@ const resources = {
       // Navigation & Common
       "home": "Home",
       "about": "About Us",
+      "services": "Services",
+      "facilities": "Facilities",
+      "products": "Products",
+      "contact": "Contact",
       "login": "Login",
       "logout": "Logout",
       "register": "Register",
@@ -76,6 +80,10 @@ const resources = {
       // Navigation & Common
       "home": "الرئيسية",
       "about": "من نحن",
+      "services": "الخدمات",
+      "facilities": "المرافق",
+      "products": "المنتجات",
+      "contact": "اتصل بنا",
       "login": "تسجيل الدخول",
       "logout": "تسجيل الخروج",
       "register": "التسجيل",

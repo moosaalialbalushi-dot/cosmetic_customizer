@@ -6,6 +6,10 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Services from "./pages/Services";
+import Facilities from "./pages/Facilities";
+import Products from "./pages/Products";
+import Contact from "./pages/Contact";
 import B2BRegister from "./pages/B2BRegister";
 import FormulationBuilder from "./pages/FormulationBuilder";
 import "./i18n";
@@ -16,6 +20,10 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/about"} component={About} />
+      <Route path={"/services"} component={Services} />
+      <Route path={"/facilities"} component={Facilities} />
+      <Route path={"/products"} component={Products} />
+      <Route path={"/contact"} component={Contact} />
       <Route path={"/b2b/register"} component={B2BRegister} />
       <Route path={"/b2b/formulation-builder"} component={FormulationBuilder} />
       <Route path={"/404"} component={NotFound} />

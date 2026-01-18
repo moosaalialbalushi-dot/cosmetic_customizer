@@ -36,6 +36,26 @@ export function Navigation() {
                 {t('about')}
               </span>
             </Link>
+            <Link href="/services">
+              <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                {t('services')}
+              </span>
+            </Link>
+            <Link href="/facilities">
+              <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                {t('facilities')}
+              </span>
+            </Link>
+            <Link href="/products">
+              <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                {t('products')}
+              </span>
+            </Link>
+            <Link href="/contact">
+              <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                {t('contact')}
+              </span>
+            </Link>
             <Link href="/b2b/register">
               <Button variant="outline" size="sm">
                 {t('b2b.register')}
