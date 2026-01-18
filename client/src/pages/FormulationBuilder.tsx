@@ -37,6 +37,7 @@ interface Fragrance {
   isOmani?: boolean;
   origin?: string;
   originAr?: string;
+  isCustom?: boolean;
 }
 
 interface Specification {
@@ -45,6 +46,7 @@ interface Specification {
   nameAr: string;
   description: string;
   descriptionAr: string;
+  isCustom?: boolean;
 }
 
 const INGREDIENTS: Ingredient[] = [
@@ -118,6 +120,7 @@ const FRAGRANCES: Fragrance[] = [
   { id: 'mint', name: 'Moroccan Mint', nameAr: 'النعناع المغربي', notes: 'Cool, refreshing', notesAr: 'بارد، منعش', intensity: 4, origin: 'Morocco', originAr: 'المغرب' },
   { id: 'neroli', name: 'Tunisian Neroli', nameAr: 'النيرولي التونسي', notes: 'Citrus, floral', notesAr: 'حمضي، زهري', intensity: 3, origin: 'Tunisia', originAr: 'تونس' },
   { id: 'unscented', name: 'Unscented', nameAr: 'بدون عطر', notes: 'Pure & natural', notesAr: 'نقي وطبيعي', intensity: 0, origin: 'N/A', originAr: 'غير متاح' },
+  { id: 'other-fragrance', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', notes: 'Custom fragrance', notesAr: 'عطر مخصص', intensity: 3, origin: 'Custom', originAr: 'مخصص', isCustom: true },
 ];
 
 const SPECIFICATIONS: Specification[] = [
@@ -131,6 +134,7 @@ const SPECIFICATIONS: Specification[] = [
   { id: 'vegan', name: 'Vegan', nameAr: 'نباتي', description: 'No animal-derived ingredients', descriptionAr: 'خالي من المكونات الحيوانية' },
   { id: 'cruelty-free', name: 'Cruelty-Free', nameAr: 'غير مختبر على الحيوانات', description: 'Not tested on animals', descriptionAr: 'غير مختبر على الحيوانات' },
   { id: 'organic', name: 'Organic Certified', nameAr: 'عضوي معتمد', description: 'Certified organic ingredients', descriptionAr: 'مكونات عضوية معتمدة' },
+  { id: 'other-spec', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', description: 'Custom specification', descriptionAr: 'مواصفة مخصصة', isCustom: true },
 ];
 
 export default function FormulationBuilder() {

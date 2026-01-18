@@ -131,3 +131,10 @@
 - [x] Add confidentiality and NDA assurance section to homepage
 - [x] Add confidentiality policy to About page
 - [x] Add confidentiality notice to Formulation Builder page
+
+## Business Model Enhancement
+- [x] Add comprehensive business services section (White Label, OEM, B2C Brand Development)
+- [x] Add detailed B2C Brand Development service explanation with all sub-services
+- [x] Add "Other" custom input option to all ingredient categories in Formulation Builder
+- [x] Add "Other" custom input option to fragrance selection
+- [x] Add "Other" custom input option to specifications

@@ -253,6 +253,266 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Business Services Section */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-display text-4xl md:text-5xl mb-6 text-foreground">
+              {i18n.language === 'ar' ? 'خدماتنا' : 'Our Services'}
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              {i18n.language === 'ar'
+                ? 'نقدم حلولاً شاملة للتصنيع والتطوير والتصدير'
+                : 'Comprehensive solutions for manufacturing, development, and export'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {/* White Label */}
+            <Card className="p-8 shadow-luxury border-0 hover:shadow-luxury-lg transition-all">
+              <div className="flex justify-center mb-6">
+                <div className="p-4 bg-primary/10 rounded-full">
+                  <Building2 className="w-12 h-12 text-primary" />
+                </div>
+              </div>
+              <h3 className="font-display text-2xl mb-4 text-foreground text-center">
+                {i18n.language === 'ar' ? 'العلامة البيضاء' : 'White Label'}
+              </h3>
+              <p className="text-muted-foreground text-center mb-6">
+                {i18n.language === 'ar'
+                  ? 'نصنع منتجاتك بتركيبتك الخاصة وعلامتك التجارية'
+                  : 'We manufacture your products with your formula and brand'}
+              </p>
+              <ul className="space-y-3 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'تركيبتك المخصصة' : 'Your custom formulation'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'علامتك التجارية' : 'Your brand identity'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'تعبئة وتغليف مخصص' : 'Custom packaging'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'جودة صيدلانية مضمونة' : 'Pharmaceutical quality guaranteed'}</span>
+                </li>
+              </ul>
+            </Card>
+
+            {/* OEM */}
+            <Card className="p-8 shadow-luxury border-0 hover:shadow-luxury-lg transition-all">
+              <div className="flex justify-center mb-6">
+                <div className="p-4 bg-primary/10 rounded-full">
+                  <Beaker className="w-12 h-12 text-primary" />
+                  </div>
+              </div>
+              <h3 className="font-display text-2xl mb-4 text-foreground text-center">
+                {i18n.language === 'ar' ? 'التصنيع للغير (OEM)' : 'OEM Manufacturing'}
+              </h3>
+              <p className="text-muted-foreground text-center mb-6">
+                {i18n.language === 'ar'
+                  ? 'نطور ونصنع المنتج كاملاً باسمك'
+                  : 'We develop and manufacture the complete product for you'}
+              </p>
+              <ul className="space-y-3 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'تطوير التركيبة' : 'Formulation development'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'التصنيع الكامل' : 'Complete manufacturing'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'الاختبارات والجودة' : 'Testing & quality control'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'تسليم جاهز للسوق' : 'Ready-to-market delivery'}</span>
+                </li>
+              </ul>
+            </Card>
+
+            {/* B2C Brand Development */}
+            <Card className="p-8 shadow-luxury border-2 border-primary/30 hover:shadow-luxury-lg transition-all">
+              <div className="flex justify-center mb-6">
+                <div className="p-4 bg-primary/10 rounded-full">
+                  <Globe className="w-12 h-12 text-primary" />
+                </div>
+              </div>
+              <h3 className="font-display text-2xl mb-4 text-foreground text-center">
+                {i18n.language === 'ar' ? 'تطوير العلامات التجارية' : 'Brand Development'}
+              </h3>
+              <p className="text-muted-foreground text-center mb-6">
+                {i18n.language === 'ar'
+                  ? 'نأخذ علامتك المحلية إلى الأسواق العالمية'
+                  : 'We take your local brand to global markets'}
+              </p>
+              <div className="bg-primary/5 rounded-lg p-4 mb-4">
+                <p className="text-xs font-semibold text-primary text-center mb-2">
+                  {i18n.language === 'ar' ? 'خدمة شاملة 360°' : 'Complete 360° Service'}
+                </p>
+              </div>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'تطوير المنتج' : 'Product development'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'التسجيل الدولي (FDA, CE, ISO)' : 'International registration (FDA, CE, ISO)'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'التسعير الاستراتيجي' : 'Strategic pricing'}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>{i18n.language === 'ar' ? 'الشحن والتوزيع الدولي' : 'International shipping & distribution'}</span>
+                </li>
+              </ul>
+            </Card>
+          </div>
+
+          {/* Detailed B2C Brand Development Explanation */}
+          <Card className="p-10 shadow-luxury-lg border-2 border-primary/20 bg-gradient-to-br from-card to-primary/5">
+            <div className="text-center mb-8">
+              <h3 className="font-display text-3xl mb-4 text-foreground">
+                {i18n.language === 'ar' ? 'خدمة تطوير العلامات التجارية الشاملة' : 'Comprehensive Brand Development Service'}
+              </h3>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                {i18n.language === 'ar'
+                  ? 'نساعد الشركات المحلية في الوصول إلى الأسواق العالمية من خلال حلول متكاملة'
+                  : 'We help local companies reach global markets through integrated solutions'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-background/50 rounded-lg p-6">
+                <div className="flex items-start gap-4 mb-3">
+                  <div className="p-2 bg-primary/10 rounded-lg flex-shrink-0">
+                    <Beaker className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">
+                      {i18n.language === 'ar' ? 'تطوير المنتج' : 'Product Development'}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'تحسين التركيبة، التعبئة، والجودة للمعايير العالمية'
+                        : 'Improve formulation, packaging, and quality to global standards'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-background/50 rounded-lg p-6">
+                <div className="flex items-start gap-4 mb-3">
+                  <div className="p-2 bg-primary/10 rounded-lg flex-shrink-0">
+                    <FileCheck className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">
+                      {i18n.language === 'ar' ? 'التسجيل في الجهات الخارجية' : 'External Agency Registration'}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'FDA، CE، ISO، وزارات الصحة في عدة دول'
+                        : 'FDA, CE, ISO, Health Ministries in multiple countries'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-background/50 rounded-lg p-6">
+                <div className="flex items-start gap-4 mb-3">
+                  <div className="p-2 bg-primary/10 rounded-lg flex-shrink-0">
+                    <Building2 className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">
+                      {i18n.language === 'ar' ? 'التسعير والمشتقات' : 'Pricing & Product Derivatives'}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'دراسة السوق، تحديد الأسعار، وتطوير نكهات وأحجام جديدة'
+                        : 'Market research, pricing strategy, and new flavors/sizes development'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-background/50 rounded-lg p-6">
+                <div className="flex items-start gap-4 mb-3">
+                  <div className="p-2 bg-primary/10 rounded-lg flex-shrink-0">
+                    <Globe className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">
+                      {i18n.language === 'ar' ? 'الشحن والتوزيع' : 'Shipping & Distribution'}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'لوجستيات دولية وشحن لعدة دول باسمك'
+                        : 'International logistics and shipping to multiple countries under your name'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-background/50 rounded-lg p-6">
+                <div className="flex items-start gap-4 mb-3">
+                  <div className="p-2 bg-primary/10 rounded-lg flex-shrink-0">
+                    <Shield className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">
+                      {i18n.language === 'ar' ? 'تسجيل العلامة التجارية' : 'Trademark Registration'}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'تسجيل علامتك في الأسواق الدولية'
+                        : 'Register your brand in international markets'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-background/50 rounded-lg p-6">
+                <div className="flex items-start gap-4 mb-3">
+                  <div className="p-2 bg-primary/10 rounded-lg flex-shrink-0">
+                    <Users className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2">
+                      {i18n.language === 'ar' ? 'تطوير القدرات' : 'Capability Development'}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      {i18n.language === 'ar'
+                        ? 'تحسين قدراتك الإنتاجية والتسويقية'
+                        : 'Improve your production and marketing capabilities'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 bg-primary text-primary-foreground rounded-xl p-6 text-center">
+              <p className="text-lg font-semibold">
+                {i18n.language === 'ar'
+                  ? '🌐 نأخذ علامتك من السوق المحلي إلى العالمية • حلول متكاملة من ألف إلى ياء'
+                  : '🌐 We Take Your Brand from Local to Global • Complete A-to-Z Solutions'}
+              </p>
+            </div>
+          </Card>
+        </div>
+      </section>
+
       {/* Confidentiality Assurance Section */}
       <section className="bg-gradient-to-br from-primary/5 to-secondary/5 py-20">
         <div className="container mx-auto px-4">
