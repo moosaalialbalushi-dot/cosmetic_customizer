@@ -162,3 +162,13 @@
 - [x] Create ready-made formula templates for each product type as starting points
 - [x] Add product images to formulation builder product type selector
 - [x] Add product images to Products page for each category
+
+## Image Replacement & Enhancement (Phase 3)
+- [x] Remove all product images with brand logos/company names
+- [x] Replace with brand-neutral professional cosmetic images
+- [x] Add background/hero images to Home page
+- [x] Add facility/manufacturing images to Facilities page
+- [x] Add service/process images to Services page
+- [x] Add professional images to About Us page
+- [x] Add contact/location images to Contact page
+- [x] Ensure all images are professional and brand-neutral

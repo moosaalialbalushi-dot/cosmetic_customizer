@@ -127,6 +127,14 @@ export default function Facilities() {
                 </div>
               </div>
             </div>
+            {/* R&D Lab Image */}
+            <div className="mt-6 rounded-lg overflow-hidden">
+              <img
+                src="/images/facility/cleanroom.jpg"
+                alt={i18n.language === 'ar' ? 'مختبر البحث والتطوير' : 'Research & Development Lab'}
+                className="w-full h-64 object-cover"
+              />
+            </div>
           </Card>
 
           {/* Production Capacity */}
@@ -163,6 +171,14 @@ export default function Facilities() {
                   </div>
                 </div>
               </div>
+            </div>
+            {/* Production Facility Image */}
+            <div className="mt-6 rounded-lg overflow-hidden">
+              <img
+                src="/images/facility/manufacturing.jpg"
+                alt={i18n.language === 'ar' ? 'مرافق الإنتاج' : 'Manufacturing Facility'}
+                className="w-full h-64 object-cover"
+              />
             </div>
           </Card>
 
