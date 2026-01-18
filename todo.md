@@ -172,3 +172,10 @@
 - [x] Add professional images to About Us page
 - [x] Add contact/location images to Contact page
 - [x] Ensure all images are professional and brand-neutral
+
+## Product Specifications & Microbeads (Phase 4)
+- [x] Add microbeads (polyethylene beads) as exfoliating ingredient option
+- [x] Add product specifications section to formulation builder (Paraben-free, Sulfate-free, pH-balanced, etc.)
+- [x] Add specification badges to Products page (Dermatologically tested, Vegan, Cruelty-free, etc.)
+- [x] Remove specific machinery names from Facilities page (replace with general terms)
+- [x] Keep only quality/compliance statements instead of equipment lists

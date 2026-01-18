@@ -98,7 +98,7 @@ export default function Facilities() {
                         {i18n.language === 'ar' ? 'معدات تحليل متقدمة' : 'Advanced Analytical Equipment'}
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        {i18n.language === 'ar' ? 'HPLC، GC-MS، اختبارات الاستقرار' : 'HPLC, GC-MS, stability testing'}
+                        {i18n.language === 'ar' ? 'معدات تحليل متقدمة واختبارات الاستقرار' : 'Advanced analytical equipment and stability testing'}
                       </p>
                     </div>
                   </div>
@@ -199,37 +199,37 @@ export default function Facilities() {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                     <span className="text-foreground">
-                      {i18n.language === 'ar' ? 'خلاطات عالية القص (High-Shear Mixers)' : 'High-Shear Mixers'}
+                      {i18n.language === 'ar' ? 'أعلى معايير الجودة' : 'Highest Quality Standards'}
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                     <span className="text-foreground">
-                      {i18n.language === 'ar' ? 'أنظمة تعبئة أوتوماتيكية' : 'Automatic Filling Systems'}
+                      {i18n.language === 'ar' ? 'تقنية متقدمة وحديثة' : 'State-of-the-Art Technology'}
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                     <span className="text-foreground">
-                      {i18n.language === 'ar' ? 'معدات تجانس (Homogenizers)' : 'Homogenizers'}
+                      {i18n.language === 'ar' ? 'معايير صيدلانية عالمية' : 'International Pharmaceutical Standards'}
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                     <span className="text-foreground">
-                      {i18n.language === 'ar' ? 'أنظمة تحكم آلي (PLC Systems)' : 'PLC Control Systems'}
+                      {i18n.language === 'ar' ? 'أنظمة تحكم آلية متطورة' : 'Advanced Automation Systems'}
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                     <span className="text-foreground">
-                      {i18n.language === 'ar' ? 'معدات تعقيم وتنظيف CIP' : 'CIP Cleaning & Sterilization'}
+                      {i18n.language === 'ar' ? 'مراقبة جودة صارمة' : 'Rigorous Quality Control'}
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                     <span className="text-foreground">
-                      {i18n.language === 'ar' ? 'أنظمة تغليف آلية' : 'Automated Packaging Systems'}
+                      {i18n.language === 'ar' ? 'التزام كامل بمعايير GMP' : 'Full GMP Compliance'}
                     </span>
                   </div>
                 </div>

@@ -135,6 +135,7 @@ const INGREDIENTS: Ingredient[] = [
   { id: 'sugar-scrub', name: 'Sugar Crystals', nameAr: 'بلورات السكر', category: 'exfoliant', percentage: 10, description: 'Natural, dissolves easily', descriptionAr: 'طبيعي، يذوب بسهولة', productTypes: ['scrub'] },
   { id: 'salt-scrub', name: 'Sea Salt Crystals', nameAr: 'بلورات ملح البحر', category: 'exfoliant', percentage: 10, description: 'Mineral-rich exfoliation', descriptionAr: 'تقشير غني بالمعادن', productTypes: ['scrub'] },
   { id: 'coffee-grounds', name: 'Coffee Grounds', nameAr: 'مسحوق القهوة', category: 'exfoliant', percentage: 6, description: 'Energizing, antioxidant', descriptionAr: 'منشط، مضاد أكسدة', productTypes: ['scrub'] },
+  { id: 'microbeads', name: 'Polyethylene Microbeads', nameAr: 'حبيبات البولي إيثيلين الدقيقة', category: 'exfoliant', percentage: 5, description: 'Smooth exfoliating beads for deep cleansing', descriptionAr: 'حبيبات تقشير ناعمة للتنظيف العميق', productTypes: ['scrub', 'shower-gel', 'soap'] },
   { id: 'other-exfoliant', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', category: 'exfoliant', percentage: 5, description: 'Custom exfoliating ingredient', descriptionAr: 'مكون تقشير مخصص', isCustom: true, productTypes: ['scrub', 'soap'] },
   
   // Charcoal & Natural Clays
@@ -191,6 +192,14 @@ const SPECIFICATIONS: Specification[] = [
   { id: 'cruelty-free', name: 'Cruelty-Free', nameAr: 'غير مختبر على الحيوانات', description: 'Not tested on animals', descriptionAr: 'غير مختبر على الحيوانات' },
   { id: 'organic', name: 'Organic Certified', nameAr: 'عضوي معتمد', description: 'Certified organic ingredients', descriptionAr: 'مكونات عضوية معتمدة' },
   { id: 'biodegradable', name: 'Biodegradable', nameAr: 'قابل للتحلل', description: 'Environmentally safe formula', descriptionAr: 'تركيبة آمنة بيئياً' },
+  { id: 'ph-balanced', name: 'pH-Balanced', nameAr: 'متوازن الحموضة', description: 'Balanced pH for skin health', descriptionAr: 'حموضة متوازنة لصحة البشرة' },
+  { id: 'lanolin-free', name: 'Lanolin-Free', nameAr: 'خالي من اللانولين', description: 'No lanolin for sensitive skin', descriptionAr: 'خالي من اللانولين للبشرة الحساسة' },
+  { id: 'propylene-glycol-free', name: 'Propylene Glycol-Free', nameAr: 'خالي من بروبيلين جلايكول', description: 'No propylene glycol', descriptionAr: 'خالي من بروبيلين جلايكول' },
+  { id: 'fragrance-free', name: 'Fragrance-Free', nameAr: 'خالي من العطور', description: 'No added fragrance', descriptionAr: 'خالي من العطور المضافة' },
+  { id: 'colour-free', name: 'Colour-Free', nameAr: 'خالي من الألوان', description: 'No artificial colors', descriptionAr: 'خالي من الألوان الصناعية' },
+  { id: 'phthalate-free', name: 'Phthalate-Free', nameAr: 'خالي من الفثالات', description: 'No phthalates', descriptionAr: 'خالي من الفثالات' },
+  { id: 'gluten-free', name: 'Gluten-Free', nameAr: 'خالي من الجلوتين', description: 'No gluten ingredients', descriptionAr: 'خالي من مكونات الجلوتين' },
+  { id: 'alcohol-free', name: 'Alcohol-Free', nameAr: 'خالي من الكحول', description: 'No drying alcohols', descriptionAr: 'خالي من الكحول المجففة' },
   { id: 'other-spec', name: 'Other (Specify)', nameAr: 'أخرى (حدد)', description: 'Custom specification', descriptionAr: 'مواصفة مخصصة', isCustom: true },
 ];
 
