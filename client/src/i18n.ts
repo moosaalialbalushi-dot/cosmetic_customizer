@@ -25,7 +25,7 @@ const resources = {
       "success": "Success",
       
       // Company
-      "companyName": "Innovation Space Industry",
+      "companyName": "MUSCAT INNOVATION CITY",
       "tagline": "Pharmaceutical Cosmetics Manufacturing",
       
       // Home Page
@@ -49,7 +49,7 @@ const resources = {
       "about.title": "About Us",
       "about.subtitle": "Leading the pharmaceutical cosmetics industry with Omani heritage and global standards",
       "about.overview.title": "Who We Are",
-      "about.overview.p1": "Innovation Space Industry is a pioneering pharmaceutical cosmetics manufacturing company based in Oman. We specialize in creating high-quality, medically-approved cosmetic products that combine traditional Omani natural ingredients with modern pharmaceutical science.",
+      "about.overview.p1": "MUSCAT INNOVATION CITY is a pioneering pharmaceutical cosmetics manufacturing company based in Oman. We specialize in creating high-quality, medically-approved cosmetic products that combine traditional Omani natural ingredients with modern pharmaceutical science.",
       "about.overview.p2": "Our state-of-the-art facility produces therapeutic soaps, medical lotions, shower gels, and body scrubs specifically designed for various skin conditions including eczema, psoriasis, and sensitive skin. All our products are licensed by the Ministry of Health and comply with international pharmaceutical standards.",
       "about.overview.p3": "We serve three distinct markets: B2B clients seeking custom formulations, B2C consumers looking for premium pharmaceutical cosmetics, and contract manufacturing partners requiring reliable production capabilities.",
       "about.vision.title": "Our Vision",
@@ -97,7 +97,7 @@ const resources = {
       "success": "نجح",
       
       // Company
-      "companyName": "صناعة الفضاء للابتكار",
+      "companyName": "مدينة مسقط للابتكار",
       "tagline": "تصنيع المستحضرات الصيدلانية التجميلية",
       
       // Home Page
@@ -121,7 +121,7 @@ const resources = {
       "about.title": "من نحن",
       "about.subtitle": "نقود صناعة مستحضرات التجميل الصيدلانية بتراث عماني ومعايير عالمية",
       "about.overview.title": "من نحن",
-      "about.overview.p1": "صناعة الفضاء للابتكار هي شركة رائدة في تصنيع مستحضرات التجميل الصيدلانية مقرها في عمان. نحن متخصصون في إنتاج منتجات تجميلية عالية الجودة ومعتمدة طبياً تجمع بين المكونات الطبيعية العمانية التقليدية والعلوم الصيدلانية الحديثة.",
+      "about.overview.p1": "مدينة مسقط للابتكار هي شركة رائدة في تصنيع مستحضرات التجميل الصيدلانية مقرها في عمان. نحن متخصصون في إنتاج منتجات تجميلية عالية الجودة ومعتمدة طبياً تجمع بين المكونات الطبيعية العمانية التقليدية والعلوم الصيدلانية الحديثة.",
       "about.overview.p2": "ينتج مصنعنا الحديث صابون علاجي، لوشن طبي، جل استحمام، ومقشرات جسم مصممة خصيصاً لمختلف حالات البشرة بما في ذلك الأكزيما، الصدفية، والبشرة الحساسة. جميع منتجاتنا مرخصة من وزارة الصحة وتتوافق مع المعايير الصيدلانية الدولية.",
       "about.overview.p3": "نخدم ثلاثة أسواق متميزة: عملاء B2B الباحثين عن تركيبات مخصصة، مستهلكي B2C الباحثين عن مستحضرات تجميل صيدلانية متميزة، وشركاء التصنيع التعاقدي الذين يحتاجون إلى قدرات إنتاج موثوقة.",
       "about.vision.title": "رؤيتنا",

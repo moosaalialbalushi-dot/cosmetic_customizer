@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Target, Eye, Award, Users, Globe, Leaf, Shield, FileCheck } from 'lucide-react';
 
 /**
- * About Us Page - Innovation Space Industry
+ * About Us Page - MUSCAT INNOVATION CITY
  * Company information, vision, mission, and values
  */
 

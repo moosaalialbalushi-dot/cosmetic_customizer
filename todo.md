@@ -179,3 +179,9 @@
 - [x] Add specification badges to Products page (Dermatologically tested, Vegan, Cruelty-free, etc.)
 - [x] Remove specific machinery names from Facilities page (replace with general terms)
 - [x] Keep only quality/compliance statements instead of equipment lists
+
+## Company Name Change (Phase 5)
+- [x] Change company name from "Innovation Space Industry" to "MUSCAT INNOVATION CITY" in all pages
+- [x] Update Navigation component with new company name
+- [x] Update all page headers and footers
+- [x] Update environment variable VITE_APP_TITLE (user can update via Settings → Secrets)

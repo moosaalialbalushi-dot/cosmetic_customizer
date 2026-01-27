@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/card';
 import { Building2, Beaker, Shield, Globe, FileCheck, Users, ArrowRight, Factory, Package, Phone } from 'lucide-react';
 
 /**
- * Innovation Space Industry - Pharmaceutical Cosmetics Platform
+ * MUSCAT INNOVATION CITY - Pharmaceutical Cosmetics Platform
  * Homepage showcasing B2B, B2C, and contract manufacturing capabilities
  */
 
